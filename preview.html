@@ -219,6 +219,17 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     </figure>
   </section>
 
+  <section id="drone" class="motion-wrap" aria-labelledby="drone-h">
+    <div class="divider"></div>
+    <div class="copy">
+      <h2 id="drone-h">Need it from above? I fly a drone too.</h2>
+      <p>Aerial video of your site, building or project as it comes together.</p>
+    </div>
+    <figure class="shot" style="--r: 1.778">
+      <div class="frame"><video src="media/motion/06.mp4" poster="media/motion/06.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Drone views of a property under construction"></video></div>
+    </figure>
+  </section>
+
   <section id="stills" aria-labelledby="stills-h">
     <div class="divider"></div>
     <div class="copy">
@@ -302,7 +313,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
   // Loops play only while on screen. Reduced-motion visitors get standard controls instead.
   (function () {
-    var vids = document.querySelectorAll("#motion video, #social video, #bts video");
+    var vids = document.querySelectorAll("#motion video, #social video, #bts video, #drone video");
     vids.forEach(function (v) { v.muted = true; });
     if (reduce) { vids.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }); return; }
     if ("IntersectionObserver" in window) {
