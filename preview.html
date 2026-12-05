@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guy on set</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="I shoot photo and video for your social channels around Dallas and Fort Worth, and you keep every file.">
+<meta name="description" content="I shoot stills + motion for scrappy brands and their social channels in Dallas and Fort Worth.">
 <meta property="og:title" content="Guy on set">
 <meta property="og:image" content="https://guyonset.com/media/stills/01.jpg?v=8">
-<meta property="og:description" content="I shoot photo and video for your social channels around Dallas and Fort Worth, and you keep every file.">
+<meta property="og:description" content="I shoot stills + motion for scrappy brands and their social channels in Dallas and Fort Worth.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='9' fill='none' stroke='%23FF4536' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,7 +55,6 @@ a { color: inherit; }
 
 /* ---------- hero ---------- */
 .hero { padding-block: clamp(28px, 5vw, 72px) clamp(32px, 4vw, 56px); }
-#motion .divider { margin-bottom: clamp(24px, 3vw, 40px); }
 .wordmark {
   margin: 0; font-weight: 800; font-variation-settings: var(--wide);
   font-size: clamp(30px, 6.7vw, 118px); line-height: .86; letter-spacing: -0.035em;
@@ -67,7 +66,7 @@ a { color: inherit; }
 .side .muted { color: var(--muted); }
 .circled { position: relative; display: inline-block; font-weight: 700; padding: 2px 4px; margin-bottom: 6px; }
 @media (max-width: 760px) { .hero-row { grid-template-columns: 1fr; } }
-.headline { margin: 0; max-width: 17ch; font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(34px, 5.4vw, 88px); line-height: .92; letter-spacing: -0.035em; text-wrap: balance; }
+.headline { margin: 0; max-width: 21ch; font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(32px, 4.8vw, 80px); line-height: .92; letter-spacing: -0.035em; text-wrap: balance; }
 
 /* grease-pencil loop */
 .loop { position: absolute; inset: -40% -10%; width: 120%; height: 180%; pointer-events: none; overflow: visible; }
@@ -98,13 +97,6 @@ a { color: inherit; }
 .shot figcaption b { font-weight: 700; }
 .shot figcaption span { color: var(--muted); }
 
-/* Stills: a contact sheet of eight, two rows of four (2-across on phones); tap any frame to see it whole. */
-.sheet { list-style: none; margin: 0 auto; padding: 0 0 clamp(72px, 10vw, 140px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
-@media (min-width: 900px) { .sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1120px; } }
-.sheet li { margin: 0; }
-.tile { display: block; width: 100%; padding: 0; border: 0; background: var(--tone); cursor: zoom-in; aspect-ratio: 4 / 5; overflow: hidden; }
-.tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .2s; }
-.tile:hover img { opacity: .82; }
 
 /* Lightbox */
 .lb { border: 0; padding: 0; margin: 0; width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; background: rgba(0,0,0,.94); color: var(--ink); }
@@ -133,7 +125,14 @@ a { color: inherit; }
 .steps b { display: block; color: var(--marker); font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(28px, 3vw, 44px); line-height: 1; margin-bottom: 12px; }
 .steps p { margin: 0; max-width: 30ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.4; }
 @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
-#stills .copy { max-width: 1120px; }
+#how .copy h2 { max-width: 26ch; }
+.side .small { color: var(--muted); max-width: 30ch; font-size: 15px; line-height: 1.4; }
+
+/* Stills: one 4:5 frame that steps through the set every half second; tap to see the current frame whole. */
+.slides { cursor: zoom-in; }
+.slides .frame { border: 0; padding: 0; width: 100%; display: block; cursor: zoom-in; }
+.slides img { opacity: 0; }
+.slides img.on { opacity: 1; }
 
 /* ---------- contact ---------- */
 .contact { padding-bottom: clamp(80px, 12vw, 160px); }
@@ -159,28 +158,47 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <header class="top">
     <b>Guy on set</b>
     <nav aria-label="Sections">
-      <a href="#motion">Work</a>
+      <a href="#stills">Work</a>
       <a href="#how">How it works</a>
       <a href="mailto:hello@guyonset.com">Contact</a>
     </nav>
   </header>
 
   <section class="hero" aria-labelledby="wm">
-    <h1 class="headline" id="wm">I'm Guy. I shoot photo and video for your socials.</h1>
+    <h1 class="headline" id="wm">I'm Guy. I shoot stills + motion for scrappy brands and their social channels.</h1>
     <div class="hero-row">
-      <p class="statement">You tell me what you need, or don't. I show up, shoot what looks good, and hand you a bank of posts you keep.</p>
+      <p class="statement">I work with a variety of product and service-based businesses, including clothing and jewelry brands, car dealerships, restaurants, and non-profits.</p>
       <div class="side">
         <p class="circled" id="avail">Booking December and January</p>
-        <p class="muted">Brands, menus, products, drone</p>
-        <p class="muted">Dallas and Fort Worth</p>
-        <p><a href="mailto:hello@guyonset.com">hello@guyonset.com</a></p>
+        <p class="small">for photography, videography, and drone work in Dallas and Fort Worth.</p>
       </div>
     </div>
   </section>
 
+  <section id="stills" class="motion-wrap" aria-labelledby="stills-h">
+    <div class="divider"></div>
+    <div class="copy">
+      <h2 id="stills-h">Stills that work for your brand.</h2>
+    </div>
+    <figure class="shot slides" style="--r: 0.8">
+      <button class="frame" type="button" id="slides" aria-label="View this still larger">
+        <img src="media/stills/01-sm.jpg?v=8" srcset="media/stills/01-sm.jpg?v=8 800w, media/stills/01.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Blue Acura headlight and front bumper" class="on" decoding="async">
+        <img src="media/stills/02-sm.jpg?v=8" srcset="media/stills/02-sm.jpg?v=8 800w, media/stills/02.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Red leather Acura Type S seat in a showroom" decoding="async">
+        <img src="media/stills/03-sm.jpg?v=8" srcset="media/stills/03-sm.jpg?v=8 800w, media/stills/03.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Acura wheel hub and logo in black and white" decoding="async">
+        <img src="media/stills/04-sm.jpg?v=8" srcset="media/stills/04-sm.jpg?v=8 800w, media/stills/04.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Engine start button lit against black trim" decoding="async">
+        <img src="media/stills/05-sm.jpg?v=8" srcset="media/stills/05-sm.jpg?v=8 800w, media/stills/05.jpg?v=9 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Red door panel and speaker inside an Acura" decoding="async">
+        <img src="media/stills/06-sm.jpg?v=8" srcset="media/stills/06-sm.jpg?v=8 800w, media/stills/06.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Type S badge on a blue Acura" decoding="async">
+        <img src="media/stills/07-sm.jpg?v=8" srcset="media/stills/07-sm.jpg?v=8 800w, media/stills/07.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Acura digital gauge cluster and steering column" decoding="async">
+        <img src="media/stills/08-sm.jpg?v=8" srcset="media/stills/08-sm.jpg?v=8 800w, media/stills/08.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Acura wheel beside a grille on the showroom floor" decoding="async">
+      </button>
+    </figure>
+  </section>
+
   <section id="motion" class="motion-wrap" aria-labelledby="motion-h">
     <div class="divider"></div>
-    <h2 id="motion-h" class="vh">Work</h2>
+    <div class="copy">
+      <h2 id="motion-h">Showcase-ready video for your brand.</h2>
+    </div>
     <figure class="shot" style="--r: 1.778">
       <div class="frame"><video src="media/motion/01.mp4" poster="media/motion/01.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Acura Integra Type S details in a showroom"></video></div>
     </figure>
@@ -189,8 +207,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <section id="social" class="motion-wrap" aria-labelledby="social-h">
     <div class="divider"></div>
     <div class="copy">
-      <h2 id="social-h">One shoot, every side of your business.</h2>
-      <p>I cover the product, the place and the people, cut vertical and ready to post.</p>
+      <h2 id="social-h">Every side of your business.</h2>
     </div>
     <div class="pair">
       <figure class="shot" style="--r: 0.5625">
@@ -211,8 +228,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <section id="bts" class="motion-wrap" aria-labelledby="bts-h">
     <div class="divider"></div>
     <div class="copy">
-      <h2 id="bts-h">Already booked a photographer? I'll shoot the social side.</h2>
-      <p>Vertical video shot alongside your stills, so the campaign has motion too.</p>
+      <h2 id="bts-h">Social-native iPhone video and BTS.</h2>
     </div>
     <figure class="shot" style="--r: 1.778">
       <div class="frame"><video src="media/motion/05.mp4?v=9" poster="media/motion/05.jpg?v=9" muted loop playsinline autoplay preload="metadata" aria-label="Couples in a holiday jewelry campaign, on a rooftop and by a Christmas tree"></video></div>
@@ -222,30 +238,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <section id="drone" class="motion-wrap" aria-labelledby="drone-h">
     <div class="divider"></div>
     <div class="copy">
-      <h2 id="drone-h">Need it from above? I fly a drone too.</h2>
-      <p>Aerial video of your site, building or project as it comes together.</p>
+      <h2 id="drone-h">Take to the sky.</h2>
+      <p>Aerial photography and videography services are available for a variety of needs.</p>
     </div>
     <figure class="shot" style="--r: 1.778">
       <div class="frame"><video src="media/motion/06.mp4" poster="media/motion/06.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Drone views of a property under construction"></video></div>
     </figure>
-  </section>
-
-  <section id="stills" aria-labelledby="stills-h">
-    <div class="divider"></div>
-    <div class="copy">
-      <h2 id="stills-h">Photos too.</h2>
-      <p>Products, menus and spaces, edited and ready for your feed.</p>
-    </div>
-    <ol class="sheet">
-      <li><button class="tile" type="button" data-full="media/stills/01.jpg?v=8" aria-label="View frame 01 larger"><img src="media/stills/01-sm.jpg?v=8" alt="Blue Acura headlight and front bumper" width="800" height="1001" loading="lazy" decoding="async"></button></li>
-      <li><button class="tile" type="button" data-full="media/stills/02.jpg?v=8" aria-label="View frame 02 larger"><img src="media/stills/02-sm.jpg?v=8" alt="Red leather Acura Type S seat in a showroom" width="800" height="1000" loading="lazy" decoding="async"></button></li>
-      <li><button class="tile" type="button" data-full="media/stills/03.jpg?v=8" aria-label="View frame 03 larger"><img src="media/stills/03-sm.jpg?v=8" alt="Acura wheel hub and logo in black and white" width="800" height="1000" loading="lazy" decoding="async"></button></li>
-      <li><button class="tile" type="button" data-full="media/stills/04.jpg?v=8" aria-label="View frame 04 larger"><img src="media/stills/04-sm.jpg?v=8" alt="Engine start button lit against black trim" width="800" height="1000" loading="lazy" decoding="async"></button></li>
-      <li><button class="tile" type="button" data-full="media/stills/05.jpg?v=9" aria-label="View frame 05 larger"><img src="media/stills/05-sm.jpg?v=8" alt="Red door panel and speaker inside an Acura" width="800" height="1000" loading="lazy" decoding="async"></button></li>
-      <li><button class="tile" type="button" data-full="media/stills/06.jpg?v=8" aria-label="View frame 06 larger"><img src="media/stills/06-sm.jpg?v=8" alt="Type S badge on a blue Acura" width="800" height="1000" loading="lazy" decoding="async"></button></li>
-      <li><button class="tile" type="button" data-full="media/stills/07.jpg?v=8" aria-label="View frame 07 larger"><img src="media/stills/07-sm.jpg?v=8" alt="Acura digital gauge cluster and steering column" width="800" height="1001" loading="lazy" decoding="async"></button></li>
-      <li><button class="tile" type="button" data-full="media/stills/08.jpg?v=8" aria-label="View frame 08 larger"><img src="media/stills/08-sm.jpg?v=8" alt="Acura wheel beside a grille on the showroom floor" width="800" height="1000" loading="lazy" decoding="async"></button></li>
-    </ol>
   </section>
 
   <dialog class="lb" id="lb" aria-label="Still, enlarged">
@@ -259,12 +257,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <section id="how" class="how" aria-labelledby="how-h">
     <div class="divider"></div>
     <div class="copy">
-      <h2 id="how-h">Here's how it goes.</h2>
+      <h2 id="how-h">Does your brand or business have media needs? Send a message with the following info:</h2>
     </div>
     <ol class="steps">
-      <li><b>1</b><p>Tell me about your business. A shot list is welcome, not required.</p></li>
-      <li><b>2</b><p>I show up with a camera and shoot what looks good.</p></li>
-      <li><b>3</b><p>You get edited photos and videos ready to post. They're yours to keep.</p></li>
+      <li><b>1</b><p>Tell me about your business. Who you are and what you do.</p></li>
+      <li><b>2</b><p>Tell me what you're looking for - stills, motion, drone, iPhone content, or some combination/secret 5th thing.</p></li>
+      <li><b>3</b><p>A budget range you'd like to work within.</p></li>
     </ol>
   </section>
 
@@ -295,20 +293,33 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   // Lightbox: tap a still to see it whole; arrows, swipe-free buttons, Esc or a tap outside closes.
   (function () {
     var lb = document.getElementById("lb"), im = document.getElementById("lb-img"), num = document.getElementById("lb-n");
-    var tiles = Array.prototype.slice.call(document.querySelectorAll("#stills .tile")), cur = 0;
+    var tiles = Array.prototype.slice.call(document.querySelectorAll("#slides img")), cur = 0;
     if (!lb.showModal) return;
     function show(k) {
       cur = (k + tiles.length) % tiles.length;
-      var t = tiles[cur], small = t.querySelector("img");
-      im.src = t.getAttribute("data-full"); im.alt = small.alt;
+      var t = tiles[cur];
+      im.src = t.srcset.split(", ")[1].split(" ")[0]; im.alt = t.alt;
       num.textContent = String(cur + 1).padStart(2, "0") + " / " + String(tiles.length).padStart(2, "0");
     }
-    tiles.forEach(function (t, k) { t.addEventListener("click", function () { show(k); lb.showModal(); }); });
+    document.getElementById("slides").addEventListener("click", function () { show(window.slideAt || 0); lb.showModal(); });
     document.getElementById("lb-x").addEventListener("click", function () { lb.close(); });
     document.getElementById("lb-prev").addEventListener("click", function (e) { e.stopPropagation(); show(cur - 1); });
     document.getElementById("lb-next").addEventListener("click", function (e) { e.stopPropagation(); show(cur + 1); });
     lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
     lb.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+  })();
+
+  // Stills slideshow: a new frame every half second while on screen; still for reduced-motion visitors.
+  (function () {
+    var box = document.getElementById("slides"), ims = box.querySelectorAll("img"), k = 0, on = false;
+    window.slideAt = 0;
+    if (reduce) return;
+    setInterval(function () {
+      if (!on || document.hidden || document.querySelector("#lb[open]")) return;
+      ims[k].classList.remove("on"); k = (k + 1) % ims.length; ims[k].classList.add("on"); window.slideAt = k;
+    }, 500);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; }, { threshold: 0.25 }).observe(box);
+    else on = true;
   })();
 
   // Loops play only while on screen. Reduced-motion visitors get standard controls instead.
