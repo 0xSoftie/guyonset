@@ -61,6 +61,8 @@ a { color: inherit; }
 }
 .hero-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px clamp(24px, 6vw, 96px); margin-top: clamp(28px, 4vw, 52px); align-items: end; }
 .statement { margin: 0; max-width: 30ch; font-size: clamp(21px, 2.4vw, 32px); line-height: 1.22; letter-spacing: -0.012em; text-wrap: balance; }
+.hero .hero-row { margin-top: clamp(12px, 1.6vw, 22px); }
+.sub { margin: 0; max-width: 22ch; font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(22px, 2.9vw, 44px); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
 .side { display: grid; gap: 4px; justify-items: start; font-size: 16px; }
 .side p { margin: 0; }
 .side .muted { color: var(--muted); }
@@ -165,9 +167,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   </header>
 
   <section class="hero" aria-labelledby="wm">
-    <h1 class="headline" id="wm">I'm Guy. I shoot stills + motion for scrappy brands and their social channels.</h1>
+    <h1 class="headline" id="wm">I'm Guy.</h1>
     <div class="hero-row">
-      <p class="statement">I work with a variety of product and service-based businesses, including clothing and jewelry brands, car dealerships, restaurants, and non-profits.</p>
+      <p class="sub">I shoot stills + motion for scrappy brands and their social channels.</p>
       <div class="side">
         <p class="circled" id="avail">Booking December and January</p>
         <p class="small">for photography, videography, and drone work in Dallas and Fort Worth.</p>
@@ -197,7 +199,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <section id="motion" class="motion-wrap" aria-labelledby="motion-h">
     <div class="divider"></div>
     <div class="copy">
-      <h2 id="motion-h">Showcase-ready video for your brand.</h2>
+      <h2 id="motion-h">Showcase-ready motion</h2>
     </div>
     <figure class="shot" style="--r: 1.778">
       <div class="frame"><video src="media/motion/01.mp4" poster="media/motion/01.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Acura Integra Type S details in a showroom"></video></div>
@@ -238,8 +240,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <section id="drone" class="motion-wrap" aria-labelledby="drone-h">
     <div class="divider"></div>
     <div class="copy">
-      <h2 id="drone-h">Take to the sky.</h2>
-      <p>Aerial photography and videography services are available for a variety of needs.</p>
+      <h2 id="drone-h">Aerial photo and video available</h2>
     </div>
     <figure class="shot" style="--r: 1.778">
       <div class="frame"><video src="media/motion/06.mp4" poster="media/motion/06.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Drone views of a property under construction"></video></div>
