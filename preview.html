@@ -162,7 +162,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
 /* ---------- masthead: animated lockup ---------- */
 .top { justify-content: flex-end; }
-.masthead { display: flex; justify-content: center; padding-block: clamp(16px, 4vw, 56px) clamp(8px, 2vw, 24px); }
+/* first screen is only the logo animation, centered in empty black; nav and copy start below it */
+.masthead { display: flex; justify-content: center; align-items: center; min-height: 100vh; min-height: 100svh; padding-block: 24px; }
 .masthead a { display: block; width: min(100%, 840px); line-height: 0; }
 .lk { display: block; width: 100%; height: auto; }
 /* G starts centered with its red dot; the G slides home and becomes the G of "Guy" while the dot pulls "uy on set" out from behind it and lands after "set" as a full stop */
@@ -187,14 +188,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 <body>
 <div class="wrap">
 
-  <header class="top">
-    <nav aria-label="Sections">
-      <a href="#social">Work</a>
-      <a href="#how">Book a shoot</a>
-      <a href="mailto:hello@guyonset.com">Contact</a>
-    </nav>
-  </header>
-
   <div class="masthead">
     <a href="/" aria-label="Guy on set, home">
     <svg class="lk" viewBox="5.30 31.40 1306.70 329.95" role="img" aria-labelledby="lk-t">
@@ -209,6 +202,14 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     </svg>
     </a>
   </div>
+
+  <header class="top">
+    <nav aria-label="Sections">
+      <a href="#social">Work</a>
+      <a href="#how">Book a shoot</a>
+      <a href="mailto:hello@guyonset.com">Contact</a>
+    </nav>
+  </header>
 
   <section class="hero" aria-labelledby="wm">
     <h1 class="headline" id="wm">I'm Guy.</h1>
