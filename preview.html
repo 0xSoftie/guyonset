@@ -69,6 +69,7 @@ a { color: inherit; }
 .statement { margin: 0; max-width: 30ch; font-size: clamp(21px, 2.4vw, 32px); line-height: 1.22; letter-spacing: -0.012em; text-wrap: balance; }
 .hero .hero-row { margin-top: clamp(12px, 1.6vw, 22px); }
 .sub { margin: 0; max-width: 22ch; font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(22px, 2.9vw, 44px); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+.sub2 { margin: clamp(12px, 1.4vw, 20px) 0 0; max-width: 34ch; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.35; font-weight: 500; text-wrap: balance; }
 .side { display: grid; gap: 4px; justify-items: start; font-size: 16px; }
 .side p { margin: 0; }
 .side .muted { color: var(--muted); }
@@ -212,11 +213,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <section class="hero" aria-labelledby="wm">
     <h1 class="headline" id="wm">I'm Guy.</h1>
     <div class="hero-row">
-      <p class="sub">I'm a photographer and videographer in Dallas.</p>
+      <div>
+        <p class="sub">I'm a photographer and videographer in Dallas.</p>
+        <p class="sub2">I also step in as digitech, grip or PA when a set needs it.</p>
+      </div>
       <div class="side">
         <p class="circled" id="avail">Booking December and January</p>
         <p class="small">For brands and small businesses across Dallas–Fort Worth.</p>
-        <p class="small">Comfortable on every side of production, not just behind the camera.</p>
       </div>
     </div>
   </section>
