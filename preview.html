@@ -479,13 +479,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     function spin() {
       if (spinning || !flip.animate) return;
       spinning = true;
-      var snap = "cubic-bezier(.65,0,.35,1)", opts = { duration: 3200 };
+      var snap = "cubic-bezier(.65,0,.35,1)", opts = { duration: 1200 };
       var a = flip.animate([
         { transform: "rotateY(0deg)", offset: 0, easing: snap },
-        { transform: "rotateY(186deg)", offset: .22, easing: "ease-in-out" },
-        { transform: "rotateY(180deg)", offset: .31 },
-        { transform: "rotateY(180deg)", offset: .72, easing: snap },
-        { transform: "rotateY(360deg)", offset: 1 }
+        { transform: "rotateY(180deg)", offset: .375 },
+        { transform: "rotateY(180deg)", offset: .625, easing: snap },
+        { transform: "rotateY(0deg)", offset: 1 }
       ], opts);
       // light slides across the back as it turns and settles
       try {
