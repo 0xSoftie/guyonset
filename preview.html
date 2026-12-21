@@ -213,7 +213,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
   <header class="top" id="top-nav">
     <nav aria-label="Sections">
-      <a href="#social">Work</a>
+      <a href="#food">Work</a>
       <a href="#how">Book a shoot</a>
       <a href="mailto:guy@guyonset.com">Contact</a>
     </nav>
@@ -230,6 +230,22 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
         <p class="circled" id="avail">Booking December and January</p>
         <p class="small">For brands and small businesses across Dallas–Fort Worth.</p>
       </div>
+    </div>
+  </section>
+
+  <section id="food" class="motion-wrap" aria-labelledby="food-h">
+    <div class="divider"></div>
+    <div class="copy">
+      <h2 id="food-h">Food and drink, made for social.</h2>
+    </div>
+    <div class="pair">
+      <figure class="shot" style="--r: 0.5625">
+        <div class="frame"><video src="media/motion/08.mp4" poster="media/motion/08.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Aperol spritz poured and garnished with an orange slice on a terracotta backdrop"></video></div>
+      </figure>
+      <figure class="shot" style="--r: 0.5625">
+        <div class="frame"><video src="media/motion/09.mp4" poster="media/motion/09.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video></div>
+      </figure>
+      <!-- third slot: MELT clip goes here -->
     </div>
   </section>
 
@@ -274,6 +290,21 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
         <img src="media/stills/16-sm.jpg" srcset="media/stills/16-sm.jpg 800w, media/stills/16.jpg 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="White Aug 11 trucker cap with a stitched A logo" decoding="async">
       </button>
     </figure>
+  </section>
+
+  <section id="jewelry" class="motion-wrap" aria-labelledby="jewelry-h">
+    <div class="divider"></div>
+    <div class="copy">
+      <h2 id="jewelry-h">Jewelry and accessories for social.</h2>
+    </div>
+    <div class="pair">
+      <figure class="shot" style="--r: 0.5625">
+        <div class="frame"><video src="media/motion/10.mp4" poster="media/motion/10.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video></div>
+      </figure>
+      <figure class="shot" style="--r: 0.5625">
+        <div class="frame"><video src="media/motion/11.mp4" poster="media/motion/11.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video></div>
+      </figure>
+    </div>
   </section>
 
   <section id="motion" class="motion-wrap" aria-labelledby="motion-h">
@@ -384,7 +415,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
   // Loops play only while on screen. Reduced-motion visitors get standard controls instead.
   (function () {
-    var vids = document.querySelectorAll("#motion video, #social video, #bts video, #drone video");
+    var vids = document.querySelectorAll("#motion video, #social video, #food video, #jewelry video, #bts video, #drone video");
     vids.forEach(function (v) { v.muted = true; });
     if (reduce) { vids.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }); return; }
     if ("IntersectionObserver" in window) {
