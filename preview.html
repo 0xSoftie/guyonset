@@ -264,20 +264,17 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       <h2 id="food-h">Food, drink and jewelry, made for social.</h2>
     </div>
     <div class="pair">
-      <figure class="shot" style="--r: 0.5625">
-        <div class="frame"><video src="media/motion/08.mp4" poster="media/motion/08.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Aperol spritz poured and garnished with an orange slice on a terracotta backdrop"></video></div>
-      </figure>
       <figure class="shot phone-shot" style="--r: 0.5803">
         <div class="phone-tilt"><div class="phone">
           <i class="btn l" style="top:17%;height:3%"></i><i class="btn l" style="top:23%;height:6%"></i><i class="btn l" style="top:31%;height:6%"></i><i class="btn r" style="top:26%;height:9%"></i>
           <div class="scr"><i class="isl"></i><div class="feed">
-            <video class="on" src="media/motion/09.mp4?v=2" poster="media/motion/09.jpg?v=2" muted playsinline preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video>
-            <video src="media/motion/10.mp4?v=3" poster="media/motion/10.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video>
-            <video src="media/motion/11.mp4?v=3" poster="media/motion/11.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video>
+            <video class="on" data-dwell="3.5" src="media/motion/09.mp4?v=2" poster="media/motion/09.jpg?v=2" muted playsinline preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video>
+            <video data-dwell="3" src="media/motion/08.mp4" poster="media/motion/08.jpg" muted playsinline preload="metadata" aria-label="Aperol spritz poured and garnished with an orange slice on a terracotta backdrop"></video>
+            <video data-dwell="3" src="media/motion/10.mp4?v=3" poster="media/motion/10.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video>
+            <video data-dwell="3" src="media/motion/11.mp4?v=3" poster="media/motion/11.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video>
           </div></div>
         </div></div>
       </figure>
-      <!-- third slot: MELT clip goes here -->
     </div>
   </section>
 
@@ -457,7 +454,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     }
   })();
 
-  // Phone feed: each clip plays once, then swipes up to the next, forever. Tap to skip ahead.
+  // Phone feed: each clip plays for its data-dwell seconds (or to its end), then swipes up to the next, forever. Tap to skip ahead.
   (function () {
     var scr = document.querySelector("#food .phone .scr"), food = document.getElementById("food");
     if (!scr) return;
@@ -474,11 +471,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       clips.forEach(function (v, i) { v.preload = i === cur || i === next ? "auto" : "metadata"; });
       cue(clips[next]);
     }
-    // Backup in case "ended" never fires: the clip's remaining time plus a second.
+    // Swipe after the clip's dwell time, like scrolling mid-video; without one, after its end (plus a second, in case "ended" never fires).
     function arm() {
       clearTimeout(timer);
-      var v = clips[cur], left = (v.duration || 7) - v.currentTime;
-      timer = setTimeout(function () { if (live()) advance(); }, (left + 1) * 1000);
+      var v = clips[cur], left = (v.duration || 7) - v.currentTime, d = parseFloat(v.dataset.dwell);
+      var wait = d ? Math.min(d - v.currentTime, left) : left + 1;
+      timer = setTimeout(function () { if (live()) advance(); }, Math.max(wait, 0.3) * 1000);
     }
     // No timer if the browser refuses autoplay (e.g. iOS Low Power Mode): the poster stays until a tap.
     function play() {
