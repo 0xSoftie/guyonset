@@ -125,6 +125,23 @@ a { color: inherit; }
 .copy p { margin: 0; color: var(--muted); max-width: 34ch; }
 @media (max-width: 760px) { .copy { grid-template-columns: 1fr; } }
 .pair { max-width: min(1200px, calc((100svh - var(--chrome)) * 1.778)); margin-inline: auto; }
+/* Phone mockup (PBS reel): near-black body revealed only by rim light */
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.shot.phone-shot { container-type: inline-size; align-self: center; width: min(calc((100% - 2 * clamp(10px, 1.4vw, 18px)) / 3 * 1.0317), calc((100svh - var(--chrome)) * var(--r))); }
+.phone-tilt { --tx: 0deg; --ty: 0deg; transform: perspective(1400px) rotateY(calc(12deg + var(--ty))) rotateX(calc(4deg + var(--tx))) scale(.965); transform-origin: 50% 50%; transition: transform 600ms cubic-bezier(.2,.7,.2,1); will-change: transform; }
+.phone { position: relative; aspect-ratio: 1 / 1.7233; border-radius: 13.5cqw; background: #0a0a0a; padding: 3.5cqw; box-shadow: 0 0 9cqw rgba(255,255,255,.045), 0 0 1.5cqw rgba(255,255,255,.03); animation: phone-glint 8s linear infinite; }
+.phone::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 3;
+  background: conic-gradient(from calc(var(--a) - 45deg), rgba(255,255,255,1) 0deg, rgba(255,255,255,.55) 18deg, rgba(255,255,255,.14) 60deg, rgba(255,255,255,.09) 120deg, rgba(255,255,255,.5) 172deg, rgba(255,255,255,.09) 220deg, rgba(255,255,255,.09) 300deg, rgba(255,255,255,.55) 342deg, rgba(255,255,255,1) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+@keyframes phone-glint { to { --a: 360deg; } }
+.phone .scr { position: relative; width: 100%; height: 100%; border-radius: 10.4cqw; overflow: hidden; background: #000; }
+.phone .scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.phone .scr::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(calc(135deg + var(--gl, 0deg)), rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 40%); }
+.phone .isl { position: absolute; z-index: 2; top: 3%; left: 50%; width: 28%; height: 3%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+.phone .btn { position: absolute; width: 2px; background: #0a0a0a; border-radius: 1px; }
+.phone .btn.l { left: -2px; box-shadow: -1px 0 0 rgba(255,255,255,.12); }
+.phone .btn.r { right: -2px; box-shadow: 1px 0 0 rgba(255,255,255,.12); }
+@media (prefers-reduced-motion: reduce) { .phone { animation: none; } .phone-tilt { transition: none; } }
 .pair .shot figcaption { justify-content: flex-start; font-size: 14px; color: var(--muted); letter-spacing: .02em; }
 
 /* How it works: three numbered steps across the width of the work. */
@@ -242,8 +259,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       <figure class="shot" style="--r: 0.5625">
         <div class="frame"><video src="media/motion/08.mp4" poster="media/motion/08.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Aperol spritz poured and garnished with an orange slice on a terracotta backdrop"></video></div>
       </figure>
-      <figure class="shot" style="--r: 0.5625">
-        <div class="frame"><video src="media/motion/09.mp4" poster="media/motion/09.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video></div>
+      <figure class="shot phone-shot" style="--r: 0.5803">
+        <div class="phone-tilt"><div class="phone">
+          <i class="btn l" style="top:17%;height:3%"></i><i class="btn l" style="top:23%;height:6%"></i><i class="btn l" style="top:31%;height:6%"></i><i class="btn r" style="top:26%;height:9%"></i>
+          <div class="scr"><i class="isl"></i><video src="media/motion/09.mp4" poster="media/motion/09.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video></div>
+        </div></div>
       </figure>
       <!-- third slot: MELT clip goes here -->
     </div>
@@ -411,6 +431,20 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     }, 500);
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; }, { threshold: 0.25 }).observe(box);
     else on = true;
+  })();
+
+  // Phone mockup: gentle mouse-follow tilt on fine pointers.
+  (function () {
+    var sec = document.getElementById("food"), t = sec && sec.querySelector(".phone-tilt");
+    if (!t || reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    sec.addEventListener("pointermove", function (e) {
+      var b = sec.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+      t.style.setProperty("--ty", (x * 12).toFixed(2) + "deg"); t.style.setProperty("--tx", (-y * 12).toFixed(2) + "deg");
+      t.querySelector(".scr").style.setProperty("--gl", (x * 30).toFixed(1) + "deg");
+    });
+    sec.addEventListener("pointerleave", function () {
+      t.style.setProperty("--ty", "0deg"); t.style.setProperty("--tx", "0deg"); t.querySelector(".scr").style.setProperty("--gl", "0deg");
+    });
   })();
 
   // Loops play only while on screen. Reduced-motion visitors get standard controls instead.
