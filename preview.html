@@ -135,9 +135,16 @@ a { color: inherit; }
   background: conic-gradient(from calc(var(--a) - 45deg), rgba(255,255,255,1) 0deg, rgba(255,255,255,.55) 18deg, rgba(255,255,255,.14) 60deg, rgba(255,255,255,.09) 120deg, rgba(255,255,255,.5) 172deg, rgba(255,255,255,.09) 220deg, rgba(255,255,255,.09) 300deg, rgba(255,255,255,.55) 342deg, rgba(255,255,255,1) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 @keyframes phone-glint { to { --a: 360deg; } }
-.phone .scr { position: relative; width: 100%; height: 100%; border-radius: 10.4cqw; overflow: hidden; background: #000; }
-.phone .scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
-.phone .scr::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(calc(135deg + var(--gl, 0deg)), rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 40%); }
+.phone .scr { position: relative; width: 100%; height: 100%; border-radius: 10.4cqw; overflow: hidden; background: #000; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(#fff, #000); }
+/* Feed: every clip fills the screen; only the current one (and the one leaving, mid-swipe) is shown. */
+.phone .feed { position: absolute; inset: 0; }
+.phone .feed video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; visibility: hidden; }
+.phone .feed video.on { visibility: visible; }
+.phone .next-clip { position: absolute; inset: 0; z-index: 3; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* keyboard focus rings the handset, not the picture */
+.phone .next-clip:focus-visible { outline: none; }
+.phone:has(.next-clip:focus-visible) { outline: 2px solid var(--ink); outline-offset: 5px; }
+.phone .scr::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(calc(135deg + var(--gl, 0deg)), rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 40%); }
 .phone .isl { position: absolute; z-index: 2; top: 3%; left: 50%; width: 28%; height: 3%; transform: translateX(-50%); border-radius: 999px; background: #000; }
 .phone .btn { position: absolute; width: 2px; background: #0a0a0a; border-radius: 1px; }
 .phone .btn.l { left: -2px; box-shadow: -1px 0 0 rgba(255,255,255,.12); }
@@ -254,7 +261,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <section id="food" class="motion-wrap" aria-labelledby="food-h">
     <div class="divider"></div>
     <div class="copy">
-      <h2 id="food-h">Food and drink, made for social.</h2>
+      <h2 id="food-h">Food, drink and jewelry, made for social.</h2>
     </div>
     <div class="pair">
       <figure class="shot" style="--r: 0.5625">
@@ -263,7 +270,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       <figure class="shot phone-shot" style="--r: 0.5803">
         <div class="phone-tilt"><div class="phone">
           <i class="btn l" style="top:17%;height:3%"></i><i class="btn l" style="top:23%;height:6%"></i><i class="btn l" style="top:31%;height:6%"></i><i class="btn r" style="top:26%;height:9%"></i>
-          <div class="scr"><i class="isl"></i><video src="media/motion/09.mp4?v=2" poster="media/motion/09.jpg?v=2" muted loop playsinline autoplay preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video></div>
+          <div class="scr"><i class="isl"></i><div class="feed">
+            <video class="on" src="media/motion/09.mp4?v=2" poster="media/motion/09.jpg?v=2" muted playsinline preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video>
+            <video src="media/motion/10.mp4?v=3" poster="media/motion/10.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video>
+            <video src="media/motion/11.mp4?v=3" poster="media/motion/11.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video>
+          </div></div>
         </div></div>
       </figure>
       <!-- third slot: MELT clip goes here -->
@@ -311,21 +322,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
         <img src="media/stills/16-sm.jpg" srcset="media/stills/16-sm.jpg 800w, media/stills/16.jpg 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="White Aug 11 trucker cap with a stitched A logo" decoding="async">
       </button>
     </figure>
-  </section>
-
-  <section id="jewelry" class="motion-wrap" aria-labelledby="jewelry-h">
-    <div class="divider"></div>
-    <div class="copy">
-      <h2 id="jewelry-h">Jewelry and accessories for social.</h2>
-    </div>
-    <div class="pair">
-      <figure class="shot" style="--r: 0.5625">
-        <div class="frame"><video src="media/motion/10.mp4" poster="media/motion/10.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video></div>
-      </figure>
-      <figure class="shot" style="--r: 0.5625">
-        <div class="frame"><video src="media/motion/11.mp4" poster="media/motion/11.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video></div>
-      </figure>
-    </div>
   </section>
 
   <section id="motion" class="motion-wrap" aria-labelledby="motion-h">
@@ -450,7 +446,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
   // Loops play only while on screen. Reduced-motion visitors get standard controls instead.
   (function () {
-    var vids = document.querySelectorAll("#motion video, #social video, #food video, #jewelry video, #bts video, #drone video");
+    var vids = document.querySelectorAll("#motion video, #social video, #food .shot:not(.phone-shot) video, #bts video, #drone video");
     vids.forEach(function (v) { v.muted = true; });
     if (reduce) { vids.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }); return; }
     if ("IntersectionObserver" in window) {
@@ -459,6 +455,71 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       }, { threshold: 0.25 });
       vids.forEach(function (v) { io.observe(v); });
     }
+  })();
+
+  // Phone feed: each clip plays once, then swipes up to the next, forever. Tap to skip ahead.
+  (function () {
+    var scr = document.querySelector("#food .phone .scr"), food = document.getElementById("food");
+    if (!scr) return;
+    var clips = scr.querySelectorAll(".feed video"), cur = 0, busy = false, seen = false, timer = 0;
+    var SWIPE = { duration: 480, easing: "cubic-bezier(.22,.8,.24,1)", fill: "both" };
+    clips.forEach(function (v) { v.muted = true; });
+    if (reduce) { clips[0].controls = true; clips[0].loop = true; return; }
+
+    function live() { return seen && !document.hidden; }
+    // Show frame 0 rather than the poster, so the incoming clip doesn't jump when it starts.
+    function cue(v) { if (v.readyState >= 1) v.currentTime = 0.001; else v.addEventListener("loadedmetadata", function () { if (v.paused) v.currentTime = 0.001; }, { once: true }); }
+    function preload() {
+      var next = (cur + 1) % clips.length;
+      clips.forEach(function (v, i) { v.preload = i === cur || i === next ? "auto" : "metadata"; });
+      cue(clips[next]);
+    }
+    // Backup in case "ended" never fires: the clip's remaining time plus a second.
+    function arm() {
+      clearTimeout(timer);
+      var v = clips[cur], left = (v.duration || 7) - v.currentTime;
+      timer = setTimeout(function () { if (live()) advance(); }, (left + 1) * 1000);
+    }
+    // No timer if the browser refuses autoplay (e.g. iOS Low Power Mode): the poster stays until a tap.
+    function play() {
+      var v = clips[cur], pr = v.play();
+      if (pr && pr.then) pr.then(function () { if (v === clips[cur] && live()) arm(); else if (!live()) v.pause(); }, function () {});
+      else arm();
+    }
+    function stop() { clearTimeout(timer); clips.forEach(function (v) { v.pause(); }); }
+    function advance() {
+      if (busy) return;
+      busy = true; clearTimeout(timer);
+      var out = clips[cur]; cur = (cur + 1) % clips.length;
+      var inc = clips[cur];
+      if (inc.currentTime > 0.05) inc.currentTime = 0;
+      inc.classList.add("on");
+      play();
+      function done() {
+        out.classList.remove("on"); out.pause(); out.currentTime = 0;
+        if (anims) anims.forEach(function (a) { a.cancel(); });
+        busy = false; preload();
+      }
+      var anims = inc.animate && [
+        out.animate([{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0,-100%,0)" }], SWIPE),
+        inc.animate([{ transform: "translate3d(0,100%,0)" }, { transform: "translate3d(0,0,0)" }], SWIPE)
+      ];
+      if (anims) anims[1].onfinish = done; else done();
+    }
+    function sync() { if (!live()) stop(); else if (clips[cur].ended) advance(); else play(); }
+
+    clips.forEach(function (v) { v.addEventListener("ended", function () { if (v === clips[cur] && live()) advance(); }); });
+    var tap = document.createElement("button");
+    tap.type = "button"; tap.className = "next-clip"; tap.setAttribute("aria-label", "Next clip");
+    tap.addEventListener("click", advance);
+    scr.appendChild(tap);
+    preload();
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      var now = es[es.length - 1].isIntersecting;
+      if (now !== seen) { seen = now; sync(); }
+    }, { threshold: 0.25 }).observe(food.querySelector(".phone-shot"));
+    else { seen = true; sync(); }
+    document.addEventListener("visibilitychange", sync);
   })();
 
   // One hand-drawn circle around the availability line.
