@@ -261,37 +261,22 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <section id="food" class="motion-wrap" aria-labelledby="food-h">
     <div class="divider"></div>
     <div class="copy">
-      <h2 id="food-h">Food, drink and jewelry, made for social.</h2>
+      <h2 id="food-h">Vertical video, made for social.</h2>
     </div>
     <div class="pair">
       <figure class="shot phone-shot" style="--r: 0.5803">
         <div class="phone-tilt"><div class="phone">
           <i class="btn l" style="top:17%;height:3%"></i><i class="btn l" style="top:23%;height:6%"></i><i class="btn l" style="top:31%;height:6%"></i><i class="btn r" style="top:26%;height:9%"></i>
           <div class="scr"><i class="isl"></i><div class="feed">
-            <video class="on" data-dwell="3.5" src="media/motion/09.mp4?v=2" poster="media/motion/09.jpg?v=2" muted playsinline preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video>
+            <video class="on" data-dwell="3.00" data-hold src="media/motion/09.mp4?v=2" poster="media/motion/09.jpg?v=2" muted playsinline preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video>
             <video data-dwell="3" src="media/motion/08.mp4" poster="media/motion/08.jpg" muted playsinline preload="metadata" aria-label="Aperol spritz poured and garnished with an orange slice on a terracotta backdrop"></video>
-            <video data-dwell="3" src="media/motion/10.mp4?v=3" poster="media/motion/10.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video>
-            <video data-dwell="3" src="media/motion/11.mp4?v=3" poster="media/motion/11.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video>
+            <video data-dwell="3.25" src="media/motion/10.mp4?v=3" poster="media/motion/10.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video>
+            <video data-dwell="2.8" src="media/motion/11.mp4?v=3" poster="media/motion/11.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video>
+            <video data-dwell="3" src="media/motion/feed-hiley-showroom.mp4?v=1" poster="media/motion/feed-hiley-showroom.jpg?v=1" muted playsinline preload="metadata" aria-label="Black Corvette in an Acura showroom"></video>
+            <video data-dwell="2.6" src="media/motion/feed-hiley-drone.mp4?v=1" poster="media/motion/feed-hiley-drone.jpg?v=1" muted playsinline preload="metadata" aria-label="Drone view of the Hiley Acura dealership and lot"></video>
+            <video data-dwell="3.3" src="media/motion/feed-hiley-service.mp4?v=1" poster="media/motion/feed-hiley-service.jpg?v=1" muted playsinline preload="metadata" aria-label="Technicians working on Acuras in the service center"></video>
           </div></div>
         </div></div>
-      </figure>
-    </div>
-  </section>
-
-  <section id="social" class="motion-wrap" aria-labelledby="social-h">
-    <div class="divider"></div>
-    <div class="copy">
-      <h2 id="social-h">All sides of your business.</h2>
-    </div>
-    <div class="pair">
-      <figure class="shot" style="--r: 0.5625">
-        <div class="frame"><video src="media/motion/02.mp4" poster="media/motion/02.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Black Corvette in an Acura showroom"></video></div>
-      </figure>
-      <figure class="shot" style="--r: 0.5625">
-        <div class="frame"><video src="media/motion/04.mp4" poster="media/motion/04.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Drone view of the Hiley Acura dealership and lot"></video></div>
-      </figure>
-      <figure class="shot" style="--r: 0.5625">
-        <div class="frame"><video src="media/motion/03.mp4" poster="media/motion/03.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Technicians working on Acuras in the service center"></video></div>
       </figure>
     </div>
   </section>
@@ -443,7 +428,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
   // Loops play only while on screen. Reduced-motion visitors get standard controls instead.
   (function () {
-    var vids = document.querySelectorAll("#motion video, #social video, #food .shot:not(.phone-shot) video, #bts video, #drone video");
+    var vids = document.querySelectorAll("#motion video, #food .shot:not(.phone-shot) video, #bts video, #drone video");
     vids.forEach(function (v) { v.muted = true; });
     if (reduce) { vids.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }); return; }
     if ("IntersectionObserver" in window) {
@@ -492,6 +477,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       var inc = clips[cur];
       if (inc.currentTime > 0.05) inc.currentTime = 0;
       inc.classList.add("on");
+      // data-hold: freeze the outgoing frame, for a clip whose picture starts to change right after its dwell.
+      if (out.hasAttribute("data-hold")) out.pause();
       play();
       function done() {
         out.classList.remove("on"); out.pause(); out.currentTime = 0;
