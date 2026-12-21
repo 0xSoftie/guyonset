@@ -128,47 +128,21 @@ a { color: inherit; }
 /* Phone mockup (PBS reel): near-black body revealed only by rim light */
 @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .shot.phone-shot { container-type: inline-size; align-self: center; width: min(calc((100% - 2 * clamp(10px, 1.4vw, 18px)) / 3 * 1.0317), calc((100svh - var(--chrome)) * var(--r))); }
-.phone-tilt { --tx: 0deg; --ty: 0deg; transform: perspective(1400px) rotateY(calc(12deg + var(--ty))) rotateX(calc(4deg + var(--tx))) scale(.965); transform-origin: 50% 50%; transition: transform 600ms cubic-bezier(.2,.7,.2,1); will-change: transform; transform-style: preserve-3d; border-radius: 13.5cqw; -webkit-tap-highlight-color: transparent; }
-.phone-tilt[role="button"] { cursor: pointer; }
-.phone-tilt:focus { outline: none; }
-.phone-tilt:focus-visible { outline: 2px solid var(--marker); outline-offset: 8px; }
-/* flipper: front and back faces held a little apart; thin metal slices and a rail down each side fill the edge so it has thickness when side-on */
-.phone-flip { --d: 1.3cqw; position: relative; transform-style: preserve-3d; }
-.phone, .phone-back { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.phone { transform: translateZ(var(--d)); }
-.phone-back { position: absolute; inset: 0; transform: rotateY(180deg) translateZ(var(--d)); border-radius: 13.5cqw; background: linear-gradient(158deg, #3d434a 0%, #363b41 34%, #30353a 62%, #292d32 100%); box-shadow: 0 0 9cqw rgba(255,255,255,.045), 0 0 1.5cqw rgba(255,255,255,.03); }
-.phone-back::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.055) 46%, rgba(255,255,255,.012) 56%, rgba(255,255,255,0) 68%) 50% 0 / 260% 100% no-repeat; }
-.phone-slab { position: absolute; inset: 0; border-radius: 13.5cqw; background: #171a1d; box-shadow: inset 0 0 0 1px #474d54; }
-.phone-slab.a { transform: translateZ(calc(var(--d) * -.6)); }
-.phone-slab.b { transform: translateZ(0px); }
-.phone-slab.c { transform: translateZ(calc(var(--d) * .6)); }
-.phone-rail { position: absolute; top: 12cqw; bottom: 12cqw; width: calc(var(--d) * 2); background: linear-gradient(90deg, #23272b, #596067 22%, #343a40 50%, #292d32 80%, #3d434a); }
-.phone-rail.l { left: calc(var(--d) * -1); transform: rotateY(-90deg); }
-.phone-rail.r { right: calc(var(--d) * -1); transform: rotateY(90deg); }
-.phone-back .cam { position: absolute; top: 5cqw; left: 5cqw; width: 34cqw; height: 34cqw; border-radius: 7.5cqw; background: linear-gradient(150deg, #474e56, #383e45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.13), inset 0 1px 0 rgba(255,255,255,.16), 0 .8cqw 1.8cqw rgba(0,0,0,.35); }
-.phone-back .lens { position: absolute; left: 4cqw; width: 12.5cqw; height: 12.5cqw; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #05070a 0 30%, #141b26 31% 44%, #07090c 46% 62%, #1d2126 64%); box-shadow: 0 0 0 1px rgba(255,255,255,.28), 0 0 0 1.1cqw #24282d, 0 .6cqw 1.6cqw 1cqw rgba(0,0,0,.3); }
-.phone-back .lens::after { content: ""; position: absolute; top: 30%; left: 32%; width: 12%; height: 12%; border-radius: 50%; background: rgba(215,230,255,.8); }
-.phone-back .lens.a { top: 3.6cqw; }
-.phone-back .lens.b { bottom: 3.6cqw; }
-.phone-back .flash { position: absolute; top: 7.4cqw; right: 6.2cqw; width: 5cqw; height: 5cqw; border-radius: 50%; background: radial-gradient(circle, #e9dfc4 0%, #b9b09a 55%, #6d6a62 100%); box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
-.phone-back img { position: absolute; top: 45%; left: 50%; width: 22cqw; height: auto; transform: translate(-50%, -50%); opacity: .92; }
+.phone-tilt { --tx: 0deg; --ty: 0deg; transform: perspective(1400px) rotateY(calc(12deg + var(--ty))) rotateX(calc(4deg + var(--tx))) scale(.965); transform-origin: 50% 50%; transition: transform 600ms cubic-bezier(.2,.7,.2,1); will-change: transform; }
 .phone { position: relative; aspect-ratio: 1 / 1.7233; border-radius: 13.5cqw; background: #0a0a0a; padding: 3.5cqw; box-shadow: 0 0 9cqw rgba(255,255,255,.045), 0 0 1.5cqw rgba(255,255,255,.03); }
-.phone::before, .phone-back::before { animation: phone-glint 8s linear infinite; }
-.phone::before, .phone-back::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 3;
+.phone::before { animation: phone-glint 8s linear infinite; }
+.phone::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 3;
   background: conic-gradient(from calc(var(--a) - 45deg), rgba(255,255,255,1) 0deg, rgba(255,255,255,.55) 18deg, rgba(255,255,255,.14) 60deg, rgba(255,255,255,.09) 120deg, rgba(255,255,255,.5) 172deg, rgba(255,255,255,.09) 220deg, rgba(255,255,255,.09) 300deg, rgba(255,255,255,.55) 342deg, rgba(255,255,255,1) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 @keyframes phone-glint { to { --a: 360deg; } }
 .phone .scr { position: relative; width: 100%; height: 100%; border-radius: 10.4cqw; overflow: hidden; background: #000; }
-.phone .scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.phone .scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .phone .scr::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(calc(135deg + var(--gl, 0deg)), rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 40%); }
 .phone .isl { position: absolute; z-index: 2; top: 3%; left: 50%; width: 28%; height: 3%; transform: translateX(-50%); border-radius: 999px; background: #000; }
-.phone-back .btn { position: absolute; width: 2px; background: #33383e; border-radius: 1px; }
-.phone-back .btn.l { left: -2px; box-shadow: -1px 0 0 rgba(255,255,255,.16); }
-.phone-back .btn.r { right: -2px; box-shadow: 1px 0 0 rgba(255,255,255,.16); }
 .phone .btn { position: absolute; width: 2px; background: #0a0a0a; border-radius: 1px; }
 .phone .btn.l { left: -2px; box-shadow: -1px 0 0 rgba(255,255,255,.12); }
 .phone .btn.r { right: -2px; box-shadow: 1px 0 0 rgba(255,255,255,.12); }
-@media (prefers-reduced-motion: reduce) { .phone::before, .phone-back::before { animation: none; } .phone-tilt { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .phone::before { animation: none; } .phone-tilt { transition: none; } }
 .pair .shot figcaption { justify-content: flex-start; font-size: 14px; color: var(--muted); letter-spacing: .02em; }
 
 /* How it works: three numbered steps across the width of the work. */
@@ -287,17 +261,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
         <div class="frame"><video src="media/motion/08.mp4" poster="media/motion/08.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Aperol spritz poured and garnished with an orange slice on a terracotta backdrop"></video></div>
       </figure>
       <figure class="shot phone-shot" style="--r: 0.5803">
-        <div class="phone-tilt"><div class="phone-flip">
-        <i class="phone-slab a"></i><i class="phone-slab b"></i><i class="phone-slab c"></i><i class="phone-rail l"></i><i class="phone-rail r"></i>
-        <div class="phone">
+        <div class="phone-tilt"><div class="phone">
           <i class="btn l" style="top:17%;height:3%"></i><i class="btn l" style="top:23%;height:6%"></i><i class="btn l" style="top:31%;height:6%"></i><i class="btn r" style="top:26%;height:9%"></i>
           <div class="scr"><i class="isl"></i><video src="media/motion/09.mp4" poster="media/motion/09.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video></div>
-        </div>
-        <div class="phone-back" aria-hidden="true">
-          <i class="btn r" style="top:17%;height:3%"></i><i class="btn r" style="top:23%;height:6%"></i><i class="btn r" style="top:31%;height:6%"></i><i class="btn l" style="top:26%;height:9%"></i>
-          <div class="cam"><i class="lens a"></i><i class="lens b"></i><i class="flash"></i></div>
-          <img src="media/brand/logo-mark.svg" alt="" aria-hidden="true">
-        </div>
         </div></div>
       </figure>
       <!-- third slot: MELT clip goes here -->
@@ -468,54 +434,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     else on = true;
   })();
 
-  // Phone mockup: spins to show its back, then comes round to the screen (the video is never touched).
-  // Runs once when the phone scrolls into view, and again on click, tap, Enter or Space.
-  // Gentle mouse-follow tilt on fine pointers, held while spinning.
+  // Phone mockup: gentle mouse-follow tilt on fine pointers.
   (function () {
     var sec = document.getElementById("food"), t = sec && sec.querySelector(".phone-tilt");
-    if (!t || reduce) return;
-    var flip = t.querySelector(".phone-flip"), back = t.querySelector(".phone-back"), spinning = false;
-
-    function spin() {
-      if (spinning || !flip.animate) return;
-      spinning = true;
-      var snap = "cubic-bezier(.65,0,.35,1)", opts = { duration: 1200 };
-      var a = flip.animate([
-        { transform: "rotateY(0deg)", offset: 0, easing: snap },
-        { transform: "rotateY(180deg)", offset: .375 },
-        { transform: "rotateY(180deg)", offset: .625, easing: snap },
-        { transform: "rotateY(0deg)", offset: 1 }
-      ], opts);
-      // light slides across the back as it turns and settles
-      try {
-        back.animate([
-          { backgroundPosition: "100% 0", offset: 0 }, { backgroundPosition: "100% 0", offset: .1, easing: "ease-out" },
-          { backgroundPosition: "55% 0", offset: .4 }, { backgroundPosition: "40% 0", offset: .72, easing: "ease-in" },
-          { backgroundPosition: "0% 0", offset: 1 }
-        ], { duration: opts.duration, pseudoElement: "::after" });
-      } catch (e) {}
-      a.onfinish = a.oncancel = function () { spinning = false; };
-    }
-
-    if (flip.animate) {
-      t.setAttribute("role", "button"); t.setAttribute("tabindex", "0"); t.setAttribute("aria-label", "Spin the phone");
-      t.addEventListener("click", spin);
-      t.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) spin(); }
-      });
-      // watch the phone rather than the whole section, which is taller than a small screen
-      if ("IntersectionObserver" in window) {
-        var seen = new IntersectionObserver(function (es) {
-          if (es[0].intersectionRatio < .5) return;
-          seen.disconnect(); setTimeout(spin, 600);
-        }, { threshold: .5 });
-        seen.observe(t.parentNode);
-      }
-    }
-
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!t || reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     sec.addEventListener("pointermove", function (e) {
-      if (spinning) return;
       var b = sec.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
       t.style.setProperty("--ty", (x * 12).toFixed(2) + "deg"); t.style.setProperty("--tx", (-y * 12).toFixed(2) + "deg");
       t.querySelector(".scr").style.setProperty("--gl", (x * 30).toFixed(1) + "deg");
