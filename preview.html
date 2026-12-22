@@ -127,11 +127,10 @@ a { color: inherit; }
 @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 /* The phone is the centrepiece below the heading, with the client line under it; spacing matches the other sections. */
 .phone-stage { display: grid; justify-items: center; }
-.clients { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px .5em; margin: clamp(18px, 2vw, 28px) 0 0; max-width: 100%; color: var(--muted); font-size: clamp(12px, 3.33vw, 15px); line-height: 1.4; text-align: center; }
-.clients > span { white-space: nowrap; }
-.clients i { font-style: normal; margin-left: .5em; opacity: .6; }
-.clients [data-client] { transition: color .4s ease; }
-.clients [data-client].lit { color: var(--ink); }
+.clients { display: grid; justify-items: center; margin: clamp(18px, 2vw, 28px) 0 0; color: #fff; font-size: clamp(12px, 3.33vw, 15px); line-height: 1.4; white-space: nowrap; }
+/* one name at a time, stacked in the same spot; it crossfades as the feed moves to the next client. Same white-at-55% as the scroll arrow under the logo. */
+.clients [data-client] { grid-area: 1 / 1; opacity: 0; transition: opacity .5s ease; }
+.clients [data-client].lit { opacity: .55; }
 @media (prefers-reduced-motion: reduce) { .clients [data-client] { transition: none; } }
 /* Height is about 78% of the screen, capped at 820px tall and 58% of the screen's width; set as a width (x 0.5803) so cqw sizing inside works. */
 .shot.phone-shot { container-type: inline-size; margin: 0; width: min(45.26vh, 475.8px, 58vw); width: min(45.26svh, 475.8px, 58vw); }
@@ -291,10 +290,10 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
           </div></div>
         </div></div>
       </figure>
-      <p class="clients" id="clients"><span class="vh">Clients:</span>
-        <span><span data-client="pbs" class="lit">Punch Bowl Social</span><i aria-hidden="true">·</i></span>
-        <span><span data-client="peoples">Peoples Jewellers</span><i aria-hidden="true">·</i></span>
-        <span><span data-client="hiley">Hiley Acura</span></span>
+      <p class="clients" id="clients" aria-hidden="true">
+        <span data-client="pbs" class="lit">Punch Bowl Social</span>
+        <span data-client="peoples">Peoples Jewellers</span>
+        <span data-client="hiley">Hiley Acura</span>
       </p>
     </div>
   </section>
