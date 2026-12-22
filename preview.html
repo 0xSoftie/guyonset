@@ -99,9 +99,6 @@ a { color: inherit; }
 .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Social: three 9:16 loops side by side in their own section below the main loop, drone in the middle. */
 #motion .shot + .shot { margin-top: clamp(16px, 2vw, 28px); }
-.pair { display: flex; justify-content: center; gap: clamp(10px, 1.4vw, 18px); }
-.pair .shot { margin: 0; flex: 0 1 auto; width: min(calc((100% - 2 * clamp(10px, 1.4vw, 18px)) / 3), calc((100svh - var(--chrome)) * var(--r))); }
-@supports not (height: 100svh) { .pair .shot { width: min(calc((100% - 2 * clamp(10px, 1.4vw, 18px)) / 3), calc((100vh - var(--chrome)) * var(--r))); } }
 .shot figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-top: 12px; font-size: 15px; line-height: 1.35; }
 .shot figcaption b { font-weight: 700; }
 .shot figcaption span { color: var(--muted); }
@@ -124,10 +121,12 @@ a { color: inherit; }
 .copy h2 { margin: 0; font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(24px, 3.2vw, 46px); line-height: .95; letter-spacing: -0.03em; text-wrap: balance; max-width: 16ch; }
 .copy p { margin: 0; color: var(--muted); max-width: 34ch; }
 @media (max-width: 760px) { .copy { grid-template-columns: 1fr; } }
-.pair { max-width: min(1200px, calc((100svh - var(--chrome)) * 1.778)); margin-inline: auto; }
 /* Phone mockup (PBS reel): near-black body revealed only by rim light */
 @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.shot.phone-shot { container-type: inline-size; align-self: center; width: min(calc((100% - 2 * clamp(10px, 1.4vw, 18px)) / 3 * 1.0317), calc((100svh - var(--chrome)) * var(--r))); }
+/* The phone has a screen to itself below the heading, centred in empty black like the logo. */
+.phone-stage { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; }
+/* Height is about 78% of the screen, capped at 820px tall and 58% of the screen's width; set as a width (x 0.5803) so cqw sizing inside works. */
+.shot.phone-shot { container-type: inline-size; margin: 0; width: min(45.26vh, 475.8px, 58vw); width: min(45.26svh, 475.8px, 58vw); }
 .phone-tilt { --tx: 0deg; --ty: 0deg; transform: perspective(1400px) rotateY(calc(12deg + var(--ty))) rotateX(calc(4deg + var(--tx))) scale(.965); transform-origin: 50% 50%; transition: transform 600ms cubic-bezier(.2,.7,.2,1); will-change: transform; }
 .phone { position: relative; aspect-ratio: 1 / 1.7233; border-radius: 13.5cqw; background: #0a0a0a; padding: 3.5cqw; box-shadow: 0 0 9cqw rgba(255,255,255,.045), 0 0 1.5cqw rgba(255,255,255,.03); }
 .phone::before { animation: phone-glint 8s linear infinite; }
@@ -138,19 +137,25 @@ a { color: inherit; }
 .phone .scr { position: relative; width: 100%; height: 100%; border-radius: 10.4cqw; overflow: hidden; background: #000; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(#fff, #000); }
 /* Feed: every clip fills the screen; only the current one (and the one leaving, mid-swipe) is shown. */
 .phone .feed { position: absolute; inset: 0; }
-.phone .feed video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; visibility: hidden; }
-.phone .feed video.on { visibility: visible; }
+/* The wrapper is what gets shown and swiped; the video inside is never toggled or transformed. */
+.phone .slide { position: absolute; inset: 0; visibility: hidden; -webkit-transform: translateZ(0); transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.phone .slide.on { visibility: visible; }
+.phone .slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .phone .next-clip { position: absolute; inset: 0; z-index: 3; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* keyboard focus rings the handset, not the picture */
 .phone .next-clip:focus-visible { outline: none; }
 .phone:has(.next-clip:focus-visible) { outline: 2px solid var(--ink); outline-offset: 5px; }
 .phone .scr::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(calc(135deg + var(--gl, 0deg)), rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 40%); }
 .phone .isl { position: absolute; z-index: 2; top: 3%; left: 50%; width: 28%; height: 3%; transform: translateX(-50%); border-radius: 999px; background: #000; }
-.phone .btn { position: absolute; width: 2px; background: #0a0a0a; border-radius: 1px; }
-.phone .btn.l { left: -2px; box-shadow: -1px 0 0 rgba(255,255,255,.12); }
-.phone .btn.r { right: -2px; box-shadow: 1px 0 0 rgba(255,255,255,.12); }
+.phone .btn { position: absolute; width: max(2px, .7cqw); background: #0a0a0a; border-radius: 1px; }
+.phone .btn.l { right: 100%; box-shadow: -1px 0 0 rgba(255,255,255,.12); }
+.phone .btn.r { left: 100%; box-shadow: 1px 0 0 rgba(255,255,255,.12); }
 @media (prefers-reduced-motion: reduce) { .phone::before { animation: none; } .phone-tilt { transition: none; } }
-.pair .shot figcaption { justify-content: flex-start; font-size: 14px; color: var(--muted); letter-spacing: .02em; }
+/* Touch devices: the phone sits flat, with no 3D or mask around the videos (iOS Safari glitches on both). */
+@media (hover: none), (pointer: coarse) {
+  .phone-tilt { transform: none; transition: none; will-change: auto; }
+  .phone .scr { -webkit-mask-image: none; -webkit-transform: translateZ(0); transform: translateZ(0); }
+}
 
 /* How it works: three numbered steps across the width of the work. */
 .how { padding-bottom: clamp(72px, 10vw, 140px); }
@@ -263,18 +268,18 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     <div class="copy">
       <h2 id="food-h">Vertical video, made for social.</h2>
     </div>
-    <div class="pair">
+    <div class="phone-stage">
       <figure class="shot phone-shot" style="--r: 0.5803">
         <div class="phone-tilt"><div class="phone">
           <i class="btn l" style="top:17%;height:3%"></i><i class="btn l" style="top:23%;height:6%"></i><i class="btn l" style="top:31%;height:6%"></i><i class="btn r" style="top:26%;height:9%"></i>
           <div class="scr"><i class="isl"></i><div class="feed">
-            <video class="on" data-dwell="3.00" data-hold src="media/motion/09.mp4?v=2" poster="media/motion/09.jpg?v=2" muted playsinline preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video>
-            <video data-dwell="3" src="media/motion/08.mp4" poster="media/motion/08.jpg" muted playsinline preload="metadata" aria-label="Aperol spritz poured and garnished with an orange slice on a terracotta backdrop"></video>
-            <video data-dwell="3.25" src="media/motion/10.mp4?v=3" poster="media/motion/10.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video>
-            <video data-dwell="2.8" src="media/motion/11.mp4?v=3" poster="media/motion/11.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video>
-            <video data-dwell="3" src="media/motion/feed-hiley-showroom.mp4?v=1" poster="media/motion/feed-hiley-showroom.jpg?v=1" muted playsinline preload="metadata" aria-label="Black Corvette in an Acura showroom"></video>
-            <video data-dwell="2.6" src="media/motion/feed-hiley-drone.mp4?v=1" poster="media/motion/feed-hiley-drone.jpg?v=1" muted playsinline preload="metadata" aria-label="Drone view of the Hiley Acura dealership and lot"></video>
-            <video data-dwell="3.3" src="media/motion/feed-hiley-service.mp4?v=1" poster="media/motion/feed-hiley-service.jpg?v=1" muted playsinline preload="metadata" aria-label="Technicians working on Acuras in the service center"></video>
+            <div class="slide on"><video data-dwell="3.00" data-hold src="media/motion/09.mp4?v=2" poster="media/motion/09.jpg?v=2" muted playsinline preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video></div>
+            <div class="slide"><video data-dwell="3" src="media/motion/08.mp4" poster="media/motion/08.jpg" muted playsinline preload="metadata" aria-label="Aperol spritz poured and garnished with an orange slice on a terracotta backdrop"></video></div>
+            <div class="slide"><video data-dwell="3.25" src="media/motion/10.mp4?v=3" poster="media/motion/10.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video></div>
+            <div class="slide"><video data-dwell="2.8" src="media/motion/11.mp4?v=3" poster="media/motion/11.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video></div>
+            <div class="slide"><video data-dwell="3" src="media/motion/feed-hiley-showroom.mp4?v=1" poster="media/motion/feed-hiley-showroom.jpg?v=1" muted playsinline preload="metadata" aria-label="Black Corvette in an Acura showroom"></video></div>
+            <div class="slide"><video data-dwell="2.6" src="media/motion/feed-hiley-drone.mp4?v=1" poster="media/motion/feed-hiley-drone.jpg?v=1" muted playsinline preload="metadata" aria-label="Drone view of the Hiley Acura dealership and lot"></video></div>
+            <div class="slide"><video data-dwell="3.3" src="media/motion/feed-hiley-service.mp4?v=1" poster="media/motion/feed-hiley-service.jpg?v=1" muted playsinline preload="metadata" aria-label="Technicians working on Acuras in the service center"></video></div>
           </div></div>
         </div></div>
       </figure>
@@ -443,7 +448,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   (function () {
     var scr = document.querySelector("#food .phone .scr"), food = document.getElementById("food");
     if (!scr) return;
-    var clips = scr.querySelectorAll(".feed video"), cur = 0, busy = false, seen = false, timer = 0;
+    var slides = scr.querySelectorAll(".feed .slide"), clips = scr.querySelectorAll(".feed video"), cur = 0, busy = false, seen = false, timer = 0;
     var SWIPE = { duration: 480, easing: "cubic-bezier(.22,.8,.24,1)", fill: "both" };
     clips.forEach(function (v) { v.muted = true; });
     if (reduce) { clips[0].controls = true; clips[0].loop = true; return; }
@@ -473,21 +478,21 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     function advance() {
       if (busy) return;
       busy = true; clearTimeout(timer);
-      var out = clips[cur]; cur = (cur + 1) % clips.length;
-      var inc = clips[cur];
+      var out = clips[cur], outSlide = slides[cur]; cur = (cur + 1) % clips.length;
+      var inc = clips[cur], incSlide = slides[cur];
       if (inc.currentTime > 0.05) inc.currentTime = 0;
-      inc.classList.add("on");
+      incSlide.classList.add("on");
       // data-hold: freeze the outgoing frame, for a clip whose picture starts to change right after its dwell.
       if (out.hasAttribute("data-hold")) out.pause();
       play();
       function done() {
-        out.classList.remove("on"); out.pause(); out.currentTime = 0;
+        outSlide.classList.remove("on"); out.pause(); out.currentTime = 0;
         if (anims) anims.forEach(function (a) { a.cancel(); });
         busy = false; preload();
       }
-      var anims = inc.animate && [
-        out.animate([{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0,-100%,0)" }], SWIPE),
-        inc.animate([{ transform: "translate3d(0,100%,0)" }, { transform: "translate3d(0,0,0)" }], SWIPE)
+      var anims = incSlide.animate && [
+        outSlide.animate([{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0,-100%,0)" }], SWIPE),
+        incSlide.animate([{ transform: "translate3d(0,100%,0)" }, { transform: "translate3d(0,0,0)" }], SWIPE)
       ];
       if (anims) anims[1].onfinish = done; else done();
     }
