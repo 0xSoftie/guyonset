@@ -204,6 +204,8 @@ html { overflow-anchor: none; } /* panels grow downward; the browser must not re
    The pair's width follows the screen height so a frame stays well under 80% of it. Phones stack them. */
 .stills-pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(12px, 1.6vw, 24px); row-gap: 40px; margin: 0 auto; width: min(100%, 1320px, max(640px, (100vh - var(--chrome)) * 1.9)); width: min(100%, 1320px, max(640px, (100svh - var(--chrome)) * 1.9)); }
 @media (max-width: 699px) { .stills-pair { grid-template-columns: minmax(0, 1fr); width: 100%; } }
+/* one best-of slideshow: a single centered frame, never taller than the screen */
+.stills-pair.stills-one { grid-template-columns: minmax(0, 1fr); width: min(100%, 560px, (100vh - var(--chrome)) * 0.8); width: min(100%, 560px, (100svh - var(--chrome)) * 0.8); }
 .slides { margin: 0; }
 .slides .frame { border: 0; padding: 0; width: 100%; display: block; cursor: zoom-in; }
 .slides img { opacity: 0; }
@@ -334,65 +336,22 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-photography" id="head-photography">Photography</button></h2>
       <div class="acc-panel" id="panel-photography" role="region" aria-labelledby="head-photography" hidden><div class="acc-clip"><div class="acc-body">
         <p class="acc-cap">Stills on-location or in-studio.</p>
-        <div class="stills-pair" style="--r: 0.8">
+        <div class="stills-pair stills-one" style="--r: 0.8">
           <figure class="slides">
-            <button class="frame" type="button" aria-label="View this Hiley Acura still larger">
-              <img src="media/stills/01-sm.jpg?v=8" srcset="media/stills/01-sm.jpg?v=8 800w, media/stills/01.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Blue Acura headlight and front bumper" class="on" loading="lazy" decoding="async">
-              <img src="media/stills/02-sm.jpg?v=8" srcset="media/stills/02-sm.jpg?v=8 800w, media/stills/02.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Red leather Acura Type S seat in a showroom" loading="lazy" decoding="async">
-              <img src="media/stills/03-sm.jpg?v=8" srcset="media/stills/03-sm.jpg?v=8 800w, media/stills/03.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura wheel hub and logo in black and white" loading="lazy" decoding="async">
-              <img src="media/stills/04-sm.jpg?v=8" srcset="media/stills/04-sm.jpg?v=8 800w, media/stills/04.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Engine start button lit against black trim" loading="lazy" decoding="async">
-              <img src="media/stills/05-sm.jpg?v=8" srcset="media/stills/05-sm.jpg?v=8 800w, media/stills/05.jpg?v=9 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Red door panel and speaker inside an Acura" loading="lazy" decoding="async">
-              <img src="media/stills/06-sm.jpg?v=8" srcset="media/stills/06-sm.jpg?v=8 800w, media/stills/06.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Type S badge on a blue Acura" loading="lazy" decoding="async">
-              <img src="media/stills/07-sm.jpg?v=8" srcset="media/stills/07-sm.jpg?v=8 800w, media/stills/07.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura digital gauge cluster and steering column" loading="lazy" decoding="async">
-              <img src="media/stills/08-sm.jpg?v=8" srcset="media/stills/08-sm.jpg?v=8 800w, media/stills/08.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura wheel beside a grille on the showroom floor" loading="lazy" decoding="async">
-              <img src="media/stills/17-sm.jpg" srcset="media/stills/17-sm.jpg 800w, media/stills/17.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Black Acura Integra Type S at night under the lit Hiley sign" loading="lazy" decoding="async">
-              <img src="media/stills/18-sm.jpg" srcset="media/stills/18-sm.jpg 800w, media/stills/18.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Michelin Pilot Sport tire sidewall and wheel spoke, close up" loading="lazy" decoding="async">
-              <img src="media/stills/19-sm.jpg" srcset="media/stills/19-sm.jpg 800w, media/stills/19.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura steering wheel with sunlight flaring through the cabin" loading="lazy" decoding="async">
-              <img src="media/stills/20-sm.jpg" srcset="media/stills/20-sm.jpg 800w, media/stills/20.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura Integra interior with a manual shifter and orange stitching" loading="lazy" decoding="async">
-              <img src="media/stills/21-sm.jpg" srcset="media/stills/21-sm.jpg 800w, media/stills/21.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Hiley Automotive Group employee at his desk, lit by his monitors" loading="lazy" decoding="async">
-              <img src="media/stills/37-sm.jpg" srcset="media/stills/37-sm.jpg 800w, media/stills/37.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura service technician leaning into an engine bay over a white Acura headlight" loading="lazy" decoding="async">
-              <img src="media/stills/38-sm.jpg" srcset="media/stills/38-sm.jpg 800w, media/stills/38.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Technician working under a grey Acura on a lift in the service bay" loading="lazy" decoding="async">
-              <img src="media/stills/39-sm.jpg" srcset="media/stills/39-sm.jpg 800w, media/stills/39.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura steering wheel framed by a tan leather seat" loading="lazy" decoding="async">
-              <img src="media/stills/40-sm.jpg" srcset="media/stills/40-sm.jpg 800w, media/stills/40.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Rear wheel and exhaust of a grey Corvette in the Hiley showroom" loading="lazy" decoding="async">
-              <img src="media/stills/41-sm.jpg" srcset="media/stills/41-sm.jpg 800w, media/stills/41.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Corvette taillights and spoiler below the Acura logo on the showroom wall" loading="lazy" decoding="async">
-              <img src="media/stills/42-sm.jpg" srcset="media/stills/42-sm.jpg 800w, media/stills/42.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Man with a mustache reaching for the sunroof of a blue Acura" loading="lazy" decoding="async">
-              <img src="media/stills/43-sm.jpg" srcset="media/stills/43-sm.jpg 800w, media/stills/43.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Hiley Acura manager, arms crossed, beside the dealership's sales awards" loading="lazy" decoding="async">
-              <!-- add more Hiley stills here: same pattern, NN-sm.jpg 800w + NN.jpg 1600w -->
+            <button class="frame" type="button" aria-label="View this still larger">
+              <img class="on" src="media/stills/17-sm.jpg" srcset="media/stills/17-sm.jpg 800w, media/stills/17.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Black Acura Integra Type S at night under the lit Hiley sign" loading="lazy" decoding="async">
+              <img src="media/stills/23-sm.jpg" srcset="media/stills/23-sm.jpg 800w, media/stills/23.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Red Loverboy cap held up against a blue sky" loading="lazy" decoding="async">
+              <img src="media/stills/33-sm.jpg" srcset="media/stills/33-sm.jpg 800w, media/stills/33.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="White husky mix with one blue eye at the Saving Hope adoption drive" loading="lazy" decoding="async">
+              <img src="media/stills/41-sm.jpg" srcset="media/stills/41-sm.jpg 800w, media/stills/41.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Corvette taillights and spoiler below the Acura logo on the showroom wall" loading="lazy" decoding="async">
+              <img src="media/stills/22-sm.jpg" srcset="media/stills/22-sm.jpg 800w, media/stills/22.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Black and yellow Les Temps des Fleurs cap floating on a cream backdrop" loading="lazy" decoding="async">
+              <img src="media/stills/19-sm.jpg" srcset="media/stills/19-sm.jpg 800w, media/stills/19.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Acura steering wheel with sunlight flaring through the cabin" loading="lazy" decoding="async">
+              <img src="media/stills/10-sm.jpg" srcset="media/stills/10-sm.jpg 800w, media/stills/10.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Navy Aug 11 cap with a white stitched LA logo, close up" loading="lazy" decoding="async">
+              <img src="media/stills/34-sm.jpg" srcset="media/stills/34-sm.jpg 800w, media/stills/34.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Tan and white puppy resting its head on its paws in a Saving Hope collar" loading="lazy" decoding="async">
+              <img src="media/stills/38-sm.jpg" srcset="media/stills/38-sm.jpg 800w, media/stills/38.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Technician working under a grey Acura on a lift in the service bay" loading="lazy" decoding="async">
+              <img src="media/stills/24-sm.jpg" srcset="media/stills/24-sm.jpg 800w, media/stills/24.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Tan Give Me a Break cap on sunlit concrete" loading="lazy" decoding="async">
+              <img src="media/stills/02-sm.jpg?v=8" srcset="media/stills/02-sm.jpg?v=8 800w, media/stills/02.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Red leather Acura Type S seat in a showroom" loading="lazy" decoding="async">
+              <img src="media/stills/42-sm.jpg" srcset="media/stills/42-sm.jpg 800w, media/stills/42.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Man with a mustache reaching for the sunroof of a blue Acura" loading="lazy" decoding="async">
             </button>
-            <figcaption class="client-line"><span>Hiley Acura</span></figcaption>
-          </figure>
-          <figure class="slides">
-            <button class="frame" type="button" aria-label="View this Aug 11 still larger">
-              <img src="media/stills/09-sm.jpg?v=2" srcset="media/stills/09-sm.jpg?v=2 800w, media/stills/09.jpg?v=2 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Mustard corduroy Aug 11 cap on a brown backdrop" class="on" loading="lazy" decoding="async">
-              <img src="media/stills/10-sm.jpg" srcset="media/stills/10-sm.jpg 800w, media/stills/10.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Navy Aug 11 cap with a white stitched LA logo, close up" loading="lazy" decoding="async">
-              <img src="media/stills/11-sm.jpg" srcset="media/stills/11-sm.jpg 800w, media/stills/11.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Navy and mustard corduroy Aug 11 LA caps stacked on a brown backdrop" loading="lazy" decoding="async">
-              <img src="media/stills/12-sm.jpg" srcset="media/stills/12-sm.jpg 800w, media/stills/12.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Aug 11 lettering stitched on mustard corduroy" loading="lazy" decoding="async">
-              <img src="media/stills/13-sm.jpg" srcset="media/stills/13-sm.jpg 800w, media/stills/13.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Camo Darlin cap floating on a vanilla backdrop" loading="lazy" decoding="async">
-              <img src="media/stills/14-sm.jpg" srcset="media/stills/14-sm.jpg 800w, media/stills/14.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White LA logo on a mustard corduroy cap" loading="lazy" decoding="async">
-              <img src="media/stills/15-sm.jpg" srcset="media/stills/15-sm.jpg 800w, media/stills/15.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Stack of four Aug 11 caps on a brown backdrop" loading="lazy" decoding="async">
-              <img src="media/stills/16-sm.jpg" srcset="media/stills/16-sm.jpg 800w, media/stills/16.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White Aug 11 trucker cap with a stitched A logo" loading="lazy" decoding="async">
-              <img src="media/stills/22-sm.jpg" srcset="media/stills/22-sm.jpg 800w, media/stills/22.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Black and yellow Les Temps des Fleurs cap floating on a cream backdrop" loading="lazy" decoding="async">
-              <img src="media/stills/23-sm.jpg" srcset="media/stills/23-sm.jpg 800w, media/stills/23.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Red Loverboy cap held up against a blue sky" loading="lazy" decoding="async">
-              <img src="media/stills/24-sm.jpg" srcset="media/stills/24-sm.jpg 800w, media/stills/24.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Tan Give Me a Break cap on sunlit concrete" loading="lazy" decoding="async">
-              <img src="media/stills/25-sm.jpg" srcset="media/stills/25-sm.jpg 800w, media/stills/25.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Two white Aug 11 caps stacked on concrete in hard sun" loading="lazy" decoding="async">
-              <img src="media/stills/26-sm.jpg" srcset="media/stills/26-sm.jpg 800w, media/stills/26.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Aug 11 caps packed in a black shipping box on a brown backdrop" loading="lazy" decoding="async">
-              <img src="media/stills/27-sm.jpg" srcset="media/stills/27-sm.jpg 800w, media/stills/27.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White Aug 11 cap with a red script patch on a brown backdrop" loading="lazy" decoding="async">
-              <img src="media/stills/28-sm.jpg" srcset="media/stills/28-sm.jpg 800w, media/stills/28.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Two camo Loverboy caps stacked on a cream backdrop" loading="lazy" decoding="async">
-              <img src="media/stills/29-sm.jpg" srcset="media/stills/29-sm.jpg 800w, media/stills/29.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Navy and mustard Aug 11 LA caps, close up" loading="lazy" decoding="async">
-              <img src="media/stills/30-sm.jpg" srcset="media/stills/30-sm.jpg 800w, media/stills/30.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Camo and green Aug 11 trucker caps stacked on a brown backdrop" loading="lazy" decoding="async">
-            </button>
-            <figcaption class="client-line"><span>Aug 11</span></figcaption>
-          </figure>
-          <figure class="slides">
-            <button class="frame" type="button" aria-label="View this Saving Hope still larger">
-              <img src="media/stills/31-sm.jpg" srcset="media/stills/31-sm.jpg 800w, media/stills/31.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White rescue dog looking through a fence at the Saving Hope adoption drive" class="on" loading="lazy" decoding="async">
-              <img src="media/stills/32-sm.jpg" srcset="media/stills/32-sm.jpg 800w, media/stills/32.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White rescue dog licking its nose, with a small pup behind it in a pen" loading="lazy" decoding="async">
-              <img src="media/stills/33-sm.jpg" srcset="media/stills/33-sm.jpg 800w, media/stills/33.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White husky mix with one blue eye at the Saving Hope adoption drive" loading="lazy" decoding="async">
-              <img src="media/stills/34-sm.jpg" srcset="media/stills/34-sm.jpg 800w, media/stills/34.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Tan and white puppy resting its head on its paws in a Saving Hope collar" loading="lazy" decoding="async">
-              <img src="media/stills/35-sm.jpg" srcset="media/stills/35-sm.jpg 800w, media/stills/35.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Brown and white rescue dog sitting in front of a wire pen" loading="lazy" decoding="async">
-              <img src="media/stills/36-sm.jpg" srcset="media/stills/36-sm.jpg 800w, media/stills/36.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Big fluffy rescue dog on a pink leash, tongue out" loading="lazy" decoding="async">
-            </button>
-            <figcaption class="client-line"><span>Saving Hope</span></figcaption>
           </figure>
         </div>
       </div></div></div>
@@ -407,9 +366,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       </div></div></div>
     </div>
     <div class="acc-item">
-      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-aerial-video" id="head-aerial-video">Aerial Video</button></h2>
-      <div class="acc-panel" id="panel-aerial-video" role="region" aria-labelledby="head-aerial-video" hidden><div class="acc-clip"><div class="acc-body">
-        <p class="acc-cap">Drone photo and video.</p>
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-drone" id="head-drone">Drone</button></h2>
+      <div class="acc-panel" id="panel-drone" role="region" aria-labelledby="head-drone" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">Aerial video and photo</p>
         <figure class="shot" style="--r: 1.778">
           <div class="frame"><video data-src="media/motion/drone-cut.mp4" data-poster="media/motion/drone-cut.jpg" muted loop playsinline preload="metadata" aria-label="Drone views of a graffiti park, a high overhead of the surrounding blocks, and the Saving Hope property from above"></video></div>
         </figure>
