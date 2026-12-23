@@ -300,9 +300,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
         <p class="sub2">When I'm not shooting for my own clients, I'm on set as a PA or in another support role.</p>
         <p class="sub2 nudge"><a href="#work">See my work below.</a> <a href="mailto:guy@guyonset.com">Say hi</a> if you want.</p>
       </div>
-      <div class="side">
-        <p class="circled" id="avail">Booking January and February</p>
-      </div>
     </div>
   </section>
 
@@ -674,21 +671,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     }
   })();
 
-  // One hand-drawn circle around the availability line.
-  var el = document.getElementById("avail");
-  var W = 100 * (el.offsetWidth / Math.max(el.offsetHeight, 1)) * 0.667, s = 21;
-  function r() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
-  var start = -2.2 + r() * 0.5, sweep = Math.PI * 2 + 0.5, pts = [];
-  for (var i = 0; i <= 32; i++) {
-    var t = i / 32, a = start + sweep * t, dr = 1 + (t - 0.5) * 0.08, wob = 1 + Math.sin(a * 2 + 3) * 0.03;
-    pts.push([W / 2 + Math.cos(a) * W * 0.47 * dr * wob, 50 + Math.sin(a) * 44 * dr / wob]);
-  }
-  var d = "M" + pts[0][0].toFixed(2) + " " + pts[0][1].toFixed(2);
-  for (i = 1; i < pts.length - 1; i++) d += " Q" + pts[i][0].toFixed(2) + " " + pts[i][1].toFixed(2) + " " + ((pts[i][0] + pts[i + 1][0]) / 2).toFixed(2) + " " + ((pts[i][1] + pts[i + 1][1]) / 2).toFixed(2);
-  var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
-  svg.setAttribute("class", "loop"); svg.setAttribute("viewBox", "0 0 " + W.toFixed(2) + " 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
-  p.setAttribute("d", d); p.setAttribute("pathLength", "1"); svg.appendChild(p); el.appendChild(svg);
-  setTimeout(function () { el.classList.add("drawn"); }, reduce ? 0 : 600);
 
 })();
 </script>
