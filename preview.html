@@ -100,11 +100,35 @@ a { color: inherit; }
 .frame { position: relative; aspect-ratio: var(--r); max-width: 100%; background: var(--tone); overflow: hidden; }
 .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Social: three 9:16 loops side by side in their own section below the main loop, drone in the middle. */
-#motion .shot + .shot { margin-top: clamp(16px, 2vw, 28px); }
 .shot figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-top: 12px; font-size: 15px; line-height: 1.35; }
 .shot figcaption b { font-weight: 700; }
 .shot figcaption span { color: var(--muted); }
 
+
+/* ---------- work accordion: five headers read as one tight list; one panel open at a time ---------- */
+html { overflow-anchor: none; } /* panels grow downward; the browser must not re-anchor the page on what's below */
+#work .divider { margin-bottom: clamp(28px, 4vw, 48px); }
+.acc-title { margin: 0; font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(24px, 3.2vw, 46px); line-height: 1; letter-spacing: -0.03em; }
+.acc-item + .acc-item .acc-title { margin-top: .14em; }
+.acc-head { display: block; width: fit-content; max-width: 100%; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-variation-settings: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; transition: color 150ms ease; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .acc-head:hover { color: var(--marker); } }
+.acc-head[aria-expanded="true"] { color: var(--marker); }
+.acc-head:focus-visible { color: var(--marker); outline: 2px solid var(--marker); outline-offset: 2px; }
+/* phones: bigger type, so the 44px tap targets below still read as one tight list */
+@media (max-width: 760px) { .acc-title { font-size: clamp(30px, 8.7vw, 40px); } }
+/* touch: a 44px target on every header */
+@media (pointer: coarse), (max-width: 760px) {
+  .acc-item + .acc-item .acc-title { margin-top: 0; }
+  .acc-head { display: flex; align-items: center; width: 100%; min-height: 44px; }
+}
+.acc-panel { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; transition: grid-template-rows 450ms cubic-bezier(.4, 0, .2, 1); }
+.acc-panel.open { grid-template-rows: 1fr; }
+.acc-clip { min-height: 0; overflow: hidden; opacity: 0; transition: opacity 300ms ease; }
+.acc-panel.open .acc-clip { opacity: 1; transition: opacity 400ms ease 80ms; }
+.acc-panel.settled .acc-clip { overflow: visible; } /* once open, the phone's glow and side buttons aren't cropped */
+.acc-body { padding-block: 14px clamp(40px, 5vw, 64px); }
+.acc-cap { margin: 0 0 clamp(20px, 2.4vw, 32px); color: var(--muted); font-size: 15px; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .acc-head, .acc-panel, .acc-clip, .acc-panel.open .acc-clip { transition: none; } }
 
 /* Lightbox */
 .lb { border: 0; padding: 0; margin: 0; width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; background: rgba(0,0,0,.94); color: var(--ink); }
@@ -255,7 +279,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
   <header class="top" id="top-nav">
     <nav aria-label="Sections">
-      <a href="#food">Work</a>
+      <a href="#work">Work</a>
       <a href="#how">Book a shoot</a>
       <a href="mailto:guy@guyonset.com">Contact</a>
     </nav>
@@ -275,132 +299,131 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     </div>
   </section>
 
-  <section id="food" class="motion-wrap" aria-labelledby="food-h">
+  <section id="work" class="motion-wrap" aria-label="Work">
     <div class="divider"></div>
-    <div class="copy">
-      <h2 id="food-h">Social-native content</h2>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-social-video" id="head-social-video">Social Video</button></h2>
+      <div class="acc-panel" id="panel-social-video" role="region" aria-labelledby="head-social-video" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">Social-native content</p>
+        <div class="phone-stage">
+          <figure class="shot phone-shot" style="--r: 0.5803">
+            <div class="phone-tilt"><div class="phone">
+              <i class="btn l" style="top:17%;height:3%"></i><i class="btn l" style="top:23%;height:6%"></i><i class="btn l" style="top:31%;height:6%"></i><i class="btn r" style="top:26%;height:9%"></i>
+              <div class="scr"><i class="isl"></i><div class="feed">
+                <div class="slide on"><video data-client="pbs" data-dwell="3.00" data-hold data-src="media/motion/09.mp4?v=2" data-poster="media/motion/09.jpg?v=2" muted playsinline preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video></div>
+                <div class="slide"><video data-client="pbs" data-dwell="3.3" data-hold data-src="media/motion/feed-aperol.mp4" data-poster="media/motion/feed-aperol.jpg" muted playsinline preload="metadata" aria-label="Aperol spritz poured and garnished with an orange slice on a terracotta backdrop"></video></div>
+                <div class="slide"><video data-client="pinstripes" data-dwell="1.9" data-hold data-src="media/motion/feed-pbs-dryjan.mp4" data-poster="media/motion/feed-pbs-dryjan.jpg" muted playsinline preload="metadata" aria-label="Two cans clinking over a bucket of iced drinks for a Pinstripes Dry January post"></video></div>
+                <div class="slide"><video data-client="peoples" data-dwell="4.6" data-hold data-src="media/motion/10.mp4?v=3" data-poster="media/motion/10.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video></div>
+                <div class="slide"><video data-client="peoples" data-dwell="2.8" data-src="media/motion/11.mp4?v=3" data-poster="media/motion/11.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video></div>
+                <div class="slide"><video data-client="hiley" data-dwell="2.4" data-hold data-src="media/motion/feed-hiley-showroom.mp4?v=3" data-poster="media/motion/feed-hiley-showroom.jpg?v=3" muted playsinline preload="metadata" aria-label="Black Corvette in an Acura showroom"></video></div>
+                <div class="slide"><video data-client="hiley" data-dwell="3.5" data-hold data-src="media/motion/feed-hiley-integra-details.mp4" data-poster="media/motion/feed-hiley-integra-details.jpg" muted playsinline preload="metadata" aria-label="Blue Acura Integra details: door handle, wheel and A-Spec badge"></video></div>
+                <div class="slide"><video data-client="hiley" data-dwell="3.1" data-hold data-src="media/motion/feed-hiley-integra-grille.mp4" data-poster="media/motion/feed-hiley-integra-grille.jpg" muted playsinline preload="metadata" aria-label="Acura emblem on the grille of a blue Integra"></video></div>
+              </div></div>
+            </div></div>
+          </figure>
+          <p class="client-line clients" id="clients" aria-hidden="true">
+            <span data-client="pbs" class="lit">Punch Bowl Social</span>
+            <span data-client="pinstripes">Pinstripes</span>
+            <span data-client="peoples">Peoples Jewellers</span>
+            <span data-client="hiley">Hiley Acura</span>
+          </p>
+        </div>
+      </div></div></div>
     </div>
-    <div class="phone-stage">
-      <figure class="shot phone-shot" style="--r: 0.5803">
-        <div class="phone-tilt"><div class="phone">
-          <i class="btn l" style="top:17%;height:3%"></i><i class="btn l" style="top:23%;height:6%"></i><i class="btn l" style="top:31%;height:6%"></i><i class="btn r" style="top:26%;height:9%"></i>
-          <div class="scr"><i class="isl"></i><div class="feed">
-            <div class="slide on"><video data-client="pbs" data-dwell="3.00" data-hold src="media/motion/09.mp4?v=2" poster="media/motion/09.jpg?v=2" muted playsinline preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video></div>
-            <div class="slide"><video data-client="pbs" data-dwell="3.3" data-hold src="media/motion/feed-aperol.mp4" poster="media/motion/feed-aperol.jpg" muted playsinline preload="metadata" aria-label="Aperol spritz poured and garnished with an orange slice on a terracotta backdrop"></video></div>
-            <div class="slide"><video data-client="pinstripes" data-dwell="1.9" data-hold src="media/motion/feed-pbs-dryjan.mp4" poster="media/motion/feed-pbs-dryjan.jpg" muted playsinline preload="metadata" aria-label="Two cans clinking over a bucket of iced drinks for a Pinstripes Dry January post"></video></div>
-            <div class="slide"><video data-client="peoples" data-dwell="4.6" data-hold src="media/motion/10.mp4?v=3" poster="media/motion/10.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video></div>
-            <div class="slide"><video data-client="peoples" data-dwell="2.8" src="media/motion/11.mp4?v=3" poster="media/motion/11.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video></div>
-            <div class="slide"><video data-client="hiley" data-dwell="2.4" data-hold src="media/motion/feed-hiley-showroom.mp4?v=3" poster="media/motion/feed-hiley-showroom.jpg?v=3" muted playsinline preload="metadata" aria-label="Black Corvette in an Acura showroom"></video></div>
-            <div class="slide"><video data-client="hiley" data-dwell="3.5" data-hold src="media/motion/feed-hiley-integra-details.mp4" poster="media/motion/feed-hiley-integra-details.jpg" muted playsinline preload="metadata" aria-label="Blue Acura Integra details: door handle, wheel and A-Spec badge"></video></div>
-            <div class="slide"><video data-client="hiley" data-dwell="3.1" data-hold src="media/motion/feed-hiley-integra-grille.mp4" poster="media/motion/feed-hiley-integra-grille.jpg" muted playsinline preload="metadata" aria-label="Acura emblem on the grille of a blue Integra"></video></div>
-          </div></div>
-        </div></div>
-      </figure>
-      <p class="client-line clients" id="clients" aria-hidden="true">
-        <span data-client="pbs" class="lit">Punch Bowl Social</span>
-        <span data-client="pinstripes">Pinstripes</span>
-        <span data-client="peoples">Peoples Jewellers</span>
-        <span data-client="hiley">Hiley Acura</span>
-      </p>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-photography" id="head-photography">Photography</button></h2>
+      <div class="acc-panel" id="panel-photography" role="region" aria-labelledby="head-photography" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">Stills on-location or in-studio.</p>
+        <div class="stills-pair" style="--r: 0.8">
+          <figure class="slides">
+            <button class="frame" type="button" aria-label="View this Hiley Acura still larger">
+              <img src="media/stills/01-sm.jpg?v=8" srcset="media/stills/01-sm.jpg?v=8 800w, media/stills/01.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Blue Acura headlight and front bumper" class="on" loading="lazy" decoding="async">
+              <img src="media/stills/02-sm.jpg?v=8" srcset="media/stills/02-sm.jpg?v=8 800w, media/stills/02.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Red leather Acura Type S seat in a showroom" loading="lazy" decoding="async">
+              <img src="media/stills/03-sm.jpg?v=8" srcset="media/stills/03-sm.jpg?v=8 800w, media/stills/03.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura wheel hub and logo in black and white" loading="lazy" decoding="async">
+              <img src="media/stills/04-sm.jpg?v=8" srcset="media/stills/04-sm.jpg?v=8 800w, media/stills/04.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Engine start button lit against black trim" loading="lazy" decoding="async">
+              <img src="media/stills/05-sm.jpg?v=8" srcset="media/stills/05-sm.jpg?v=8 800w, media/stills/05.jpg?v=9 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Red door panel and speaker inside an Acura" loading="lazy" decoding="async">
+              <img src="media/stills/06-sm.jpg?v=8" srcset="media/stills/06-sm.jpg?v=8 800w, media/stills/06.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Type S badge on a blue Acura" loading="lazy" decoding="async">
+              <img src="media/stills/07-sm.jpg?v=8" srcset="media/stills/07-sm.jpg?v=8 800w, media/stills/07.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura digital gauge cluster and steering column" loading="lazy" decoding="async">
+              <img src="media/stills/08-sm.jpg?v=8" srcset="media/stills/08-sm.jpg?v=8 800w, media/stills/08.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura wheel beside a grille on the showroom floor" loading="lazy" decoding="async">
+              <img src="media/stills/17-sm.jpg" srcset="media/stills/17-sm.jpg 800w, media/stills/17.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Black Acura Integra Type S at night under the lit Hiley sign" loading="lazy" decoding="async">
+              <img src="media/stills/18-sm.jpg" srcset="media/stills/18-sm.jpg 800w, media/stills/18.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Michelin Pilot Sport tire sidewall and wheel spoke, close up" loading="lazy" decoding="async">
+              <img src="media/stills/19-sm.jpg" srcset="media/stills/19-sm.jpg 800w, media/stills/19.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura steering wheel with sunlight flaring through the cabin" loading="lazy" decoding="async">
+              <img src="media/stills/20-sm.jpg" srcset="media/stills/20-sm.jpg 800w, media/stills/20.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura Integra interior with a manual shifter and orange stitching" loading="lazy" decoding="async">
+              <img src="media/stills/21-sm.jpg" srcset="media/stills/21-sm.jpg 800w, media/stills/21.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Hiley Automotive Group employee at his desk, lit by his monitors" loading="lazy" decoding="async">
+              <img src="media/stills/37-sm.jpg" srcset="media/stills/37-sm.jpg 800w, media/stills/37.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura service technician leaning into an engine bay over a white Acura headlight" loading="lazy" decoding="async">
+              <img src="media/stills/38-sm.jpg" srcset="media/stills/38-sm.jpg 800w, media/stills/38.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Technician working under a grey Acura on a lift in the service bay" loading="lazy" decoding="async">
+              <img src="media/stills/39-sm.jpg" srcset="media/stills/39-sm.jpg 800w, media/stills/39.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura steering wheel framed by a tan leather seat" loading="lazy" decoding="async">
+              <img src="media/stills/40-sm.jpg" srcset="media/stills/40-sm.jpg 800w, media/stills/40.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Rear wheel and exhaust of a grey Corvette in the Hiley showroom" loading="lazy" decoding="async">
+              <img src="media/stills/41-sm.jpg" srcset="media/stills/41-sm.jpg 800w, media/stills/41.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Corvette taillights and spoiler below the Acura logo on the showroom wall" loading="lazy" decoding="async">
+              <img src="media/stills/42-sm.jpg" srcset="media/stills/42-sm.jpg 800w, media/stills/42.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Man with a mustache reaching for the sunroof of a blue Acura" loading="lazy" decoding="async">
+              <img src="media/stills/43-sm.jpg" srcset="media/stills/43-sm.jpg 800w, media/stills/43.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Hiley Acura manager, arms crossed, beside the dealership's sales awards" loading="lazy" decoding="async">
+              <!-- add more Hiley stills here: same pattern, NN-sm.jpg 800w + NN.jpg 1600w -->
+            </button>
+            <figcaption class="client-line"><span>Hiley Acura</span></figcaption>
+          </figure>
+          <figure class="slides">
+            <button class="frame" type="button" aria-label="View this Aug 11 still larger">
+              <img src="media/stills/09-sm.jpg?v=2" srcset="media/stills/09-sm.jpg?v=2 800w, media/stills/09.jpg?v=2 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Mustard corduroy Aug 11 cap on a brown backdrop" class="on" loading="lazy" decoding="async">
+              <img src="media/stills/10-sm.jpg" srcset="media/stills/10-sm.jpg 800w, media/stills/10.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Navy Aug 11 cap with a white stitched LA logo, close up" loading="lazy" decoding="async">
+              <img src="media/stills/11-sm.jpg" srcset="media/stills/11-sm.jpg 800w, media/stills/11.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Navy and mustard corduroy Aug 11 LA caps stacked on a brown backdrop" loading="lazy" decoding="async">
+              <img src="media/stills/12-sm.jpg" srcset="media/stills/12-sm.jpg 800w, media/stills/12.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Aug 11 lettering stitched on mustard corduroy" loading="lazy" decoding="async">
+              <img src="media/stills/13-sm.jpg" srcset="media/stills/13-sm.jpg 800w, media/stills/13.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Camo Darlin cap floating on a vanilla backdrop" loading="lazy" decoding="async">
+              <img src="media/stills/14-sm.jpg" srcset="media/stills/14-sm.jpg 800w, media/stills/14.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White LA logo on a mustard corduroy cap" loading="lazy" decoding="async">
+              <img src="media/stills/15-sm.jpg" srcset="media/stills/15-sm.jpg 800w, media/stills/15.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Stack of four Aug 11 caps on a brown backdrop" loading="lazy" decoding="async">
+              <img src="media/stills/16-sm.jpg" srcset="media/stills/16-sm.jpg 800w, media/stills/16.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White Aug 11 trucker cap with a stitched A logo" loading="lazy" decoding="async">
+              <img src="media/stills/22-sm.jpg" srcset="media/stills/22-sm.jpg 800w, media/stills/22.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Black and yellow Les Temps des Fleurs cap floating on a cream backdrop" loading="lazy" decoding="async">
+              <img src="media/stills/23-sm.jpg" srcset="media/stills/23-sm.jpg 800w, media/stills/23.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Red Loverboy cap held up against a blue sky" loading="lazy" decoding="async">
+              <img src="media/stills/24-sm.jpg" srcset="media/stills/24-sm.jpg 800w, media/stills/24.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Tan Give Me a Break cap on sunlit concrete" loading="lazy" decoding="async">
+              <img src="media/stills/25-sm.jpg" srcset="media/stills/25-sm.jpg 800w, media/stills/25.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Two white Aug 11 caps stacked on concrete in hard sun" loading="lazy" decoding="async">
+              <img src="media/stills/26-sm.jpg" srcset="media/stills/26-sm.jpg 800w, media/stills/26.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Aug 11 caps packed in a black shipping box on a brown backdrop" loading="lazy" decoding="async">
+              <img src="media/stills/27-sm.jpg" srcset="media/stills/27-sm.jpg 800w, media/stills/27.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White Aug 11 cap with a red script patch on a brown backdrop" loading="lazy" decoding="async">
+              <img src="media/stills/28-sm.jpg" srcset="media/stills/28-sm.jpg 800w, media/stills/28.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Two camo Loverboy caps stacked on a cream backdrop" loading="lazy" decoding="async">
+              <img src="media/stills/29-sm.jpg" srcset="media/stills/29-sm.jpg 800w, media/stills/29.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Navy and mustard Aug 11 LA caps, close up" loading="lazy" decoding="async">
+              <img src="media/stills/30-sm.jpg" srcset="media/stills/30-sm.jpg 800w, media/stills/30.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Camo and green Aug 11 trucker caps stacked on a brown backdrop" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="client-line"><span>Aug 11</span></figcaption>
+          </figure>
+          <figure class="slides">
+            <button class="frame" type="button" aria-label="View this Saving Hope still larger">
+              <img src="media/stills/31-sm.jpg" srcset="media/stills/31-sm.jpg 800w, media/stills/31.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White rescue dog looking through a fence at the Saving Hope adoption drive" class="on" loading="lazy" decoding="async">
+              <img src="media/stills/32-sm.jpg" srcset="media/stills/32-sm.jpg 800w, media/stills/32.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White rescue dog licking its nose, with a small pup behind it in a pen" loading="lazy" decoding="async">
+              <img src="media/stills/33-sm.jpg" srcset="media/stills/33-sm.jpg 800w, media/stills/33.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White husky mix with one blue eye at the Saving Hope adoption drive" loading="lazy" decoding="async">
+              <img src="media/stills/34-sm.jpg" srcset="media/stills/34-sm.jpg 800w, media/stills/34.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Tan and white puppy resting its head on its paws in a Saving Hope collar" loading="lazy" decoding="async">
+              <img src="media/stills/35-sm.jpg" srcset="media/stills/35-sm.jpg 800w, media/stills/35.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Brown and white rescue dog sitting in front of a wire pen" loading="lazy" decoding="async">
+              <img src="media/stills/36-sm.jpg" srcset="media/stills/36-sm.jpg 800w, media/stills/36.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Big fluffy rescue dog on a pink leash, tongue out" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="client-line"><span>Saving Hope</span></figcaption>
+          </figure>
+        </div>
+      </div></div></div>
     </div>
-  </section>
-
-  <section id="stills" class="motion-wrap" aria-labelledby="stills-h">
-    <div class="divider"></div>
-    <div class="copy">
-      <h2 id="stills-h">Stills on-location or in-studio.</h2>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-videography" id="head-videography">Videography</button></h2>
+      <div class="acc-panel" id="panel-videography" role="region" aria-labelledby="head-videography" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">Cinematic video for web, social, and ads.</p>
+        <figure class="shot" style="--r: 1.778">
+          <div class="frame"><video data-src="media/motion/01.mp4" data-poster="media/motion/01.jpg" muted loop playsinline preload="metadata" aria-label="Acura Integra Type S details in a showroom"></video></div>
+        </figure>
+      </div></div></div>
     </div>
-    <div class="stills-pair" style="--r: 0.8">
-      <figure class="slides">
-        <button class="frame" type="button" aria-label="View this Hiley Acura still larger">
-          <img src="media/stills/01-sm.jpg?v=8" srcset="media/stills/01-sm.jpg?v=8 800w, media/stills/01.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Blue Acura headlight and front bumper" class="on" loading="lazy" decoding="async">
-          <img src="media/stills/02-sm.jpg?v=8" srcset="media/stills/02-sm.jpg?v=8 800w, media/stills/02.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Red leather Acura Type S seat in a showroom" loading="lazy" decoding="async">
-          <img src="media/stills/03-sm.jpg?v=8" srcset="media/stills/03-sm.jpg?v=8 800w, media/stills/03.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura wheel hub and logo in black and white" loading="lazy" decoding="async">
-          <img src="media/stills/04-sm.jpg?v=8" srcset="media/stills/04-sm.jpg?v=8 800w, media/stills/04.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Engine start button lit against black trim" loading="lazy" decoding="async">
-          <img src="media/stills/05-sm.jpg?v=8" srcset="media/stills/05-sm.jpg?v=8 800w, media/stills/05.jpg?v=9 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Red door panel and speaker inside an Acura" loading="lazy" decoding="async">
-          <img src="media/stills/06-sm.jpg?v=8" srcset="media/stills/06-sm.jpg?v=8 800w, media/stills/06.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Type S badge on a blue Acura" loading="lazy" decoding="async">
-          <img src="media/stills/07-sm.jpg?v=8" srcset="media/stills/07-sm.jpg?v=8 800w, media/stills/07.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura digital gauge cluster and steering column" loading="lazy" decoding="async">
-          <img src="media/stills/08-sm.jpg?v=8" srcset="media/stills/08-sm.jpg?v=8 800w, media/stills/08.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura wheel beside a grille on the showroom floor" loading="lazy" decoding="async">
-          <img src="media/stills/17-sm.jpg" srcset="media/stills/17-sm.jpg 800w, media/stills/17.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Black Acura Integra Type S at night under the lit Hiley sign" loading="lazy" decoding="async">
-          <img src="media/stills/18-sm.jpg" srcset="media/stills/18-sm.jpg 800w, media/stills/18.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Michelin Pilot Sport tire sidewall and wheel spoke, close up" loading="lazy" decoding="async">
-          <img src="media/stills/19-sm.jpg" srcset="media/stills/19-sm.jpg 800w, media/stills/19.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura steering wheel with sunlight flaring through the cabin" loading="lazy" decoding="async">
-          <img src="media/stills/20-sm.jpg" srcset="media/stills/20-sm.jpg 800w, media/stills/20.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura Integra interior with a manual shifter and orange stitching" loading="lazy" decoding="async">
-          <img src="media/stills/21-sm.jpg" srcset="media/stills/21-sm.jpg 800w, media/stills/21.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Hiley Automotive Group employee at his desk, lit by his monitors" loading="lazy" decoding="async">
-          <img src="media/stills/37-sm.jpg" srcset="media/stills/37-sm.jpg 800w, media/stills/37.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura service technician leaning into an engine bay over a white Acura headlight" loading="lazy" decoding="async">
-          <img src="media/stills/38-sm.jpg" srcset="media/stills/38-sm.jpg 800w, media/stills/38.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Technician working under a grey Acura on a lift in the service bay" loading="lazy" decoding="async">
-          <img src="media/stills/39-sm.jpg" srcset="media/stills/39-sm.jpg 800w, media/stills/39.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Acura steering wheel framed by a tan leather seat" loading="lazy" decoding="async">
-          <img src="media/stills/40-sm.jpg" srcset="media/stills/40-sm.jpg 800w, media/stills/40.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Rear wheel and exhaust of a grey Corvette in the Hiley showroom" loading="lazy" decoding="async">
-          <img src="media/stills/41-sm.jpg" srcset="media/stills/41-sm.jpg 800w, media/stills/41.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Corvette taillights and spoiler below the Acura logo on the showroom wall" loading="lazy" decoding="async">
-          <img src="media/stills/42-sm.jpg" srcset="media/stills/42-sm.jpg 800w, media/stills/42.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Man with a mustache reaching for the sunroof of a blue Acura" loading="lazy" decoding="async">
-          <img src="media/stills/43-sm.jpg" srcset="media/stills/43-sm.jpg 800w, media/stills/43.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Hiley Acura manager, arms crossed, beside the dealership's sales awards" loading="lazy" decoding="async">
-          <!-- add more Hiley stills here: same pattern, NN-sm.jpg 800w + NN.jpg 1600w -->
-        </button>
-        <figcaption class="client-line"><span>Hiley Acura</span></figcaption>
-      </figure>
-      <figure class="slides">
-        <button class="frame" type="button" aria-label="View this Aug 11 still larger">
-          <img src="media/stills/09-sm.jpg?v=2" srcset="media/stills/09-sm.jpg?v=2 800w, media/stills/09.jpg?v=2 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Mustard corduroy Aug 11 cap on a brown backdrop" class="on" loading="lazy" decoding="async">
-          <img src="media/stills/10-sm.jpg" srcset="media/stills/10-sm.jpg 800w, media/stills/10.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Navy Aug 11 cap with a white stitched LA logo, close up" loading="lazy" decoding="async">
-          <img src="media/stills/11-sm.jpg" srcset="media/stills/11-sm.jpg 800w, media/stills/11.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Navy and mustard corduroy Aug 11 LA caps stacked on a brown backdrop" loading="lazy" decoding="async">
-          <img src="media/stills/12-sm.jpg" srcset="media/stills/12-sm.jpg 800w, media/stills/12.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Aug 11 lettering stitched on mustard corduroy" loading="lazy" decoding="async">
-          <img src="media/stills/13-sm.jpg" srcset="media/stills/13-sm.jpg 800w, media/stills/13.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Camo Darlin cap floating on a vanilla backdrop" loading="lazy" decoding="async">
-          <img src="media/stills/14-sm.jpg" srcset="media/stills/14-sm.jpg 800w, media/stills/14.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White LA logo on a mustard corduroy cap" loading="lazy" decoding="async">
-          <img src="media/stills/15-sm.jpg" srcset="media/stills/15-sm.jpg 800w, media/stills/15.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Stack of four Aug 11 caps on a brown backdrop" loading="lazy" decoding="async">
-          <img src="media/stills/16-sm.jpg" srcset="media/stills/16-sm.jpg 800w, media/stills/16.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White Aug 11 trucker cap with a stitched A logo" loading="lazy" decoding="async">
-          <img src="media/stills/22-sm.jpg" srcset="media/stills/22-sm.jpg 800w, media/stills/22.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Black and yellow Les Temps des Fleurs cap floating on a cream backdrop" loading="lazy" decoding="async">
-          <img src="media/stills/23-sm.jpg" srcset="media/stills/23-sm.jpg 800w, media/stills/23.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Red Loverboy cap held up against a blue sky" loading="lazy" decoding="async">
-          <img src="media/stills/24-sm.jpg" srcset="media/stills/24-sm.jpg 800w, media/stills/24.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Tan Give Me a Break cap on sunlit concrete" loading="lazy" decoding="async">
-          <img src="media/stills/25-sm.jpg" srcset="media/stills/25-sm.jpg 800w, media/stills/25.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Two white Aug 11 caps stacked on concrete in hard sun" loading="lazy" decoding="async">
-          <img src="media/stills/26-sm.jpg" srcset="media/stills/26-sm.jpg 800w, media/stills/26.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Aug 11 caps packed in a black shipping box on a brown backdrop" loading="lazy" decoding="async">
-          <img src="media/stills/27-sm.jpg" srcset="media/stills/27-sm.jpg 800w, media/stills/27.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White Aug 11 cap with a red script patch on a brown backdrop" loading="lazy" decoding="async">
-          <img src="media/stills/28-sm.jpg" srcset="media/stills/28-sm.jpg 800w, media/stills/28.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Two camo Loverboy caps stacked on a cream backdrop" loading="lazy" decoding="async">
-          <img src="media/stills/29-sm.jpg" srcset="media/stills/29-sm.jpg 800w, media/stills/29.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Navy and mustard Aug 11 LA caps, close up" loading="lazy" decoding="async">
-          <img src="media/stills/30-sm.jpg" srcset="media/stills/30-sm.jpg 800w, media/stills/30.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Camo and green Aug 11 trucker caps stacked on a brown backdrop" loading="lazy" decoding="async">
-        </button>
-        <figcaption class="client-line"><span>Aug 11</span></figcaption>
-      </figure>
-      <figure class="slides">
-        <button class="frame" type="button" aria-label="View this Saving Hope still larger">
-          <img src="media/stills/31-sm.jpg" srcset="media/stills/31-sm.jpg 800w, media/stills/31.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White rescue dog looking through a fence at the Saving Hope adoption drive" class="on" loading="lazy" decoding="async">
-          <img src="media/stills/32-sm.jpg" srcset="media/stills/32-sm.jpg 800w, media/stills/32.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White rescue dog licking its nose, with a small pup behind it in a pen" loading="lazy" decoding="async">
-          <img src="media/stills/33-sm.jpg" srcset="media/stills/33-sm.jpg 800w, media/stills/33.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="White husky mix with one blue eye at the Saving Hope adoption drive" loading="lazy" decoding="async">
-          <img src="media/stills/34-sm.jpg" srcset="media/stills/34-sm.jpg 800w, media/stills/34.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Tan and white puppy resting its head on its paws in a Saving Hope collar" loading="lazy" decoding="async">
-          <img src="media/stills/35-sm.jpg" srcset="media/stills/35-sm.jpg 800w, media/stills/35.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Brown and white rescue dog sitting in front of a wire pen" loading="lazy" decoding="async">
-          <img src="media/stills/36-sm.jpg" srcset="media/stills/36-sm.jpg 800w, media/stills/36.jpg 1600w" sizes="(max-width: 700px) 100vw, 440px" alt="Big fluffy rescue dog on a pink leash, tongue out" loading="lazy" decoding="async">
-        </button>
-        <figcaption class="client-line"><span>Saving Hope</span></figcaption>
-      </figure>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-aerial-video" id="head-aerial-video">Aerial Video</button></h2>
+      <div class="acc-panel" id="panel-aerial-video" role="region" aria-labelledby="head-aerial-video" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">Drone photo and video.</p>
+        <figure class="shot" style="--r: 1.778">
+          <div class="frame"><video data-src="media/motion/drone-cut.mp4" data-poster="media/motion/drone-cut.jpg" muted loop playsinline preload="metadata" aria-label="Drone views of a graffiti park, a high overhead of the surrounding blocks, and the Saving Hope property from above"></video></div>
+        </figure>
+      </div></div></div>
     </div>
-  </section>
-
-  <section id="motion" class="motion-wrap" aria-labelledby="motion-h">
-    <div class="divider"></div>
-    <div class="copy">
-      <h2 id="motion-h">Cinematic video for web, social, and ads.</h2>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-bts" id="head-bts">BTS</button></h2>
+      <div class="acc-panel" id="panel-bts" role="region" aria-labelledby="head-bts" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">BTS, shot for social.</p>
+        <figure class="shot" style="--r: 1.778">
+          <div class="frame"><video data-src="media/motion/05.mp4?v=9" data-poster="media/motion/05.jpg?v=9" muted loop playsinline preload="metadata" aria-label="Couples in a holiday jewelry campaign, on a rooftop and by a Christmas tree"></video></div>
+        </figure>
+      </div></div></div>
     </div>
-    <figure class="shot" style="--r: 1.778">
-      <div class="frame"><video src="media/motion/01.mp4" poster="media/motion/01.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Acura Integra Type S details in a showroom"></video></div>
-    </figure>
-  </section>
-
-  <section id="drone" class="motion-wrap" aria-labelledby="drone-h">
-    <div class="divider"></div>
-    <div class="copy">
-      <h2 id="drone-h">Drone photo and video.</h2>
-    </div>
-    <figure class="shot" style="--r: 1.778">
-      <div class="frame"><video src="media/motion/drone-cut.mp4" poster="media/motion/drone-cut.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Drone views of a graffiti park, a high overhead of the surrounding blocks, and the Saving Hope property from above"></video></div>
-    </figure>
-  </section>
-
-  <section id="bts" class="motion-wrap" aria-labelledby="bts-h">
-    <div class="divider"></div>
-    <div class="copy">
-      <h2 id="bts-h">BTS, shot for social.</h2>
-    </div>
-    <figure class="shot" style="--r: 1.778">
-      <div class="frame"><video src="media/motion/05.mp4?v=9" poster="media/motion/05.jpg?v=9" muted loop playsinline autoplay preload="metadata" aria-label="Couples in a holiday jewelry campaign, on a rooftop and by a Christmas tree"></video></div>
-    </figure>
   </section>
 
   <dialog class="lb" id="lb" aria-label="Still, enlarged">
@@ -480,7 +503,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       var on = !("IntersectionObserver" in window);
       if (!on) new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; }, { threshold: 0.25 }).observe(box);
       return function () {
-        if (!on || document.hidden || document.querySelector("#lb[open]")) return;
+        if (!on || !box.closest(".acc-item.is-open") || document.hidden || document.querySelector("#lb[open]")) return;
         var ims = box.querySelectorAll("img"), now = box.querySelector("img.on");
         var next = ims[(Array.prototype.indexOf.call(ims, now) + 1) % ims.length];
         if (!next.complete) return;  // hold the current still rather than flash an empty frame
@@ -492,7 +515,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
   // Phone mockup: gentle mouse-follow tilt on fine pointers.
   (function () {
-    var sec = document.getElementById("food"), t = sec && sec.querySelector(".phone-tilt");
+    var sec = document.getElementById("panel-social-video"), t = sec && sec.querySelector(".phone-tilt");
     if (!t || reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     sec.addEventListener("pointermove", function (e) {
       var b = sec.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
@@ -504,33 +527,49 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     });
   })();
 
-  // Loops play only while on screen. Reduced-motion visitors get standard controls instead.
-  (function () {
-    var vids = document.querySelectorAll("#motion video, #food .shot:not(.phone-shot) video, #bts video, #drone video");
-    vids.forEach(function (v) { v.muted = true; });
-    if (reduce) { vids.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }); return; }
-    if ("IntersectionObserver" in window) {
+  // Videos carry data-src / data-poster so nothing downloads until their section is first opened.
+  function loadVideos(root) {
+    root.querySelectorAll("video[data-src]").forEach(function (v) {
+      v.poster = v.dataset.poster; v.src = v.dataset.src;
+      v.removeAttribute("data-src"); v.removeAttribute("data-poster");
+    });
+  }
+  function isOpen(el) { return !!el.closest(".acc-item.is-open"); }
+
+  // Loops play only while their section is open and they're on screen. Reduced-motion visitors get standard controls instead.
+  var syncLoops = (function () {
+    var vids = Array.prototype.slice.call(document.querySelectorAll("#work video:not(.phone video)"));
+    var shown = new Set(), hasIO = "IntersectionObserver" in window;
+    vids.forEach(function (v) { v.muted = true; if (reduce) v.controls = true; });
+    function sync(v) {
+      if (!isOpen(v)) v.pause();
+      else if (reduce) return;
+      else if (!hasIO || shown.has(v)) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else v.pause();
+    }
+    if (hasIO && !reduce) {
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); } else e.target.pause(); });
+        es.forEach(function (e) { if (e.intersectionRatio >= 0.25) shown.add(e.target); else shown.delete(e.target); sync(e.target); });
       }, { threshold: 0.25 });
       vids.forEach(function (v) { io.observe(v); });
     }
+    return function () { vids.forEach(sync); };
   })();
 
   // Phone feed: each clip plays for its data-dwell seconds (or to its end), then swipes up to the next, forever. Tap to skip ahead.
-  (function () {
-    var scr = document.querySelector("#food .phone .scr"), food = document.getElementById("food");
-    if (!scr) return;
-    var slides = scr.querySelectorAll(".feed .slide"), clips = scr.querySelectorAll(".feed video"), cur = 0, busy = false, seen = false, timer = 0;
+  var syncFeed = (function () {
+    var scr = document.querySelector("#panel-social-video .phone .scr"), food = document.getElementById("panel-social-video");
+    if (!scr) return function () {};
+    var slides = scr.querySelectorAll(".feed .slide"), clips = scr.querySelectorAll(".feed video"), cur = 0, busy = false, seen = false, ready = false, timer = 0;
     var SWIPE = { duration: 480, easing: "cubic-bezier(.22,.8,.24,1)", fill: "both" };
     clips.forEach(function (v) { v.muted = true; });
     // Client line under the phone: light the name that matches the clip on screen.
     var names = food.querySelectorAll(".clients [data-client]");
     function light() { names.forEach(function (n) { n.classList.toggle("lit", n.dataset.client === clips[cur].dataset.client); }); }
     light();
-    if (reduce) { clips[0].controls = true; clips[0].loop = true; return; }
+    if (reduce) { clips[0].controls = true; clips[0].loop = true; return function () { if (!isOpen(scr)) clips[0].pause(); }; }
 
-    function live() { return seen && !document.hidden; }
+    function live() { return seen && isOpen(scr) && !document.hidden; }
     // Show frame 0 rather than the poster, so the incoming clip doesn't jump when it starts.
     function cue(v) { if (v.readyState >= 1) v.currentTime = 0.001; else v.addEventListener("loadedmetadata", function () { if (v.paused) v.currentTime = 0.001; }, { once: true }); }
     function preload() {
@@ -581,13 +620,94 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     tap.type = "button"; tap.className = "next-clip"; tap.setAttribute("aria-label", "Next clip");
     tap.addEventListener("click", advance);
     scr.appendChild(tap);
-    preload();
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
-      var now = es[es.length - 1].isIntersecting;
-      if (now !== seen) { seen = now; sync(); }
+      var now = es[es.length - 1].intersectionRatio >= 0.25;
+      if (now !== seen) { seen = now; if (ready) sync(); }
     }, { threshold: 0.25 }).observe(food.querySelector(".phone-shot"));
-    else { seen = true; sync(); }
-    document.addEventListener("visibilitychange", sync);
+    else seen = true;
+    document.addEventListener("visibilitychange", function () { if (ready) sync(); });
+    // Called whenever a section opens or closes. The first opening starts at clip one; later ones resume.
+    return function () {
+      if (!ready) { if (!isOpen(scr)) return; ready = true; preload(); }
+      sync();
+    };
+  })();
+
+  // Work accordion: one section open at a time, mirrored in the address (#photography etc.) so it can be linked.
+  (function () {
+    var ANIM = 450, GAP = 24, stopScroll = function () {};
+    var heads = Array.prototype.slice.call(document.querySelectorAll("#work .acc-head"));
+    function panelOf(h) { return document.getElementById(h.getAttribute("aria-controls")); }
+    function slugOf(h) { return h.id.replace("head-", ""); }
+    function fromHash() { var k = location.hash.slice(1); return heads.filter(function (h) { return slugOf(h) === k; })[0]; }
+    function setHash(h) { history.replaceState(history.state, "", h ? "#" + slugOf(h) : location.pathname + location.search); }
+
+    function close(h, instant) {
+      var p = panelOf(h);
+      h.setAttribute("aria-expanded", "false"); h.closest(".acc-item").classList.remove("is-open");
+      clearTimeout(p._t);
+      p.classList.remove("settled"); void p.offsetHeight; p.classList.remove("open");
+      if (instant) p.hidden = true; else p._t = setTimeout(function () { p.hidden = true; }, ANIM + 30);
+    }
+    function open(h, instant) {
+      var p = panelOf(h);
+      clearTimeout(p._t);
+      h.setAttribute("aria-expanded", "true"); h.closest(".acc-item").classList.add("is-open");
+      p.hidden = false; loadVideos(p);
+      if (instant) { p.classList.add("open", "settled"); return; }
+      void p.offsetHeight; p.classList.add("open");
+      p._t = setTimeout(function () { p.classList.add("settled"); }, ANIM + 30);
+    }
+
+    // Bring the header near the top. Re-measured every frame, so it stays steady while a panel above it collapses.
+    function follow(h, from, instant) {
+      stopScroll();
+      // Leave the header where it is only if it's high on screen and the whole panel already fits below it.
+      var body = panelOf(h).querySelector(".acc-body"), tall = h.offsetHeight + body.offsetHeight - parseFloat(getComputedStyle(body).paddingBottom);
+      var comfy = from >= 8 && from <= window.innerHeight * 0.3 && from + tall <= window.innerHeight, to = comfy ? from : GAP, raf = 0, t0 = 0, end = 0;
+      function place(top) { var dy = h.getBoundingClientRect().top - top; if (Math.abs(dy) >= 1) window.scrollTo({ top: window.scrollY + dy, behavior: "instant" }); }
+      if (instant) { place(to); return; }
+      var inputs = ["wheel", "touchstart", "mousedown", "keydown"];
+      stopScroll = function () { cancelAnimationFrame(raf); clearTimeout(end); inputs.forEach(function (n) { window.removeEventListener(n, stopScroll); }); };
+      inputs.forEach(function (n) { window.addEventListener(n, stopScroll, { passive: true }); });
+      raf = requestAnimationFrame(function step(now) {
+        t0 = t0 || now;
+        var k = Math.min((now - t0) / ANIM, 1), e = 1 - Math.pow(1 - k, 3);
+        place(from + (to - from) * e);
+        if (k < 1) raf = requestAnimationFrame(step);
+      });
+      end = setTimeout(function () { place(to); stopScroll(); }, ANIM + 80);
+    }
+
+    // show(h) opens h and closes the rest; show(null) closes everything.
+    function show(h, instant) {
+      var from = h && h.getBoundingClientRect().top;
+      stopScroll();
+      heads.forEach(function (o) { if (o !== h && o.getAttribute("aria-expanded") === "true") close(o, instant); });
+      if (h && h.getAttribute("aria-expanded") !== "true") open(h, instant);
+      syncFeed(); syncLoops();
+      if (h) follow(h, from, instant);
+    }
+
+    heads.forEach(function (h) {
+      h.addEventListener("click", function () {
+        var next = h.getAttribute("aria-expanded") === "true" ? null : h;
+        if (!next) close(h, reduce), stopScroll(), syncFeed(), syncLoops();
+        else show(h, reduce);
+        setHash(next);
+      });
+    });
+    window.addEventListener("hashchange", function () { var h = fromHash(); if (h) show(h, reduce); });
+
+    // Deep link: already open on arrival, no animation. Re-align once late fonts have settled the page above.
+    var first = fromHash();
+    if (first) {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      show(first, true);
+      var touched = false;
+      ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (n) { window.addEventListener(n, function () { touched = true; }, { once: true, passive: true }); });
+      window.addEventListener("load", function () { if (!touched && first.getAttribute("aria-expanded") === "true") follow(first, GAP, true); });
+    }
   })();
 
   // One hand-drawn circle around the availability line.
