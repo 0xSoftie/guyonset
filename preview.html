@@ -96,6 +96,8 @@ a { color: inherit; }
 .motion-wrap { padding-bottom: clamp(72px, 10vw, 140px); }
 .shot { margin: 0 auto; width: min(100%, 1200px, calc((100svh - var(--chrome)) * var(--r))); }
 @supports not (height: 100svh) { .shot { width: min(100%, 1200px, calc((100vh - var(--chrome)) * var(--r))); } }
+/* the tall AI clip leaves room for its header and caption, so the whole frame fits on one screen */
+#panel-ai-video .shot { width: min(100%, calc((100vh - var(--chrome) - 140px) * var(--r))); width: min(100%, calc((100svh - var(--chrome) - 140px) * var(--r))); }
 .edge { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--edge); font-size: 12px; font-weight: 600; font-variation-settings: var(--cond); letter-spacing: .03em; font-variant-numeric: tabular-nums; }
 .frame { position: relative; aspect-ratio: var(--r); max-width: 100%; background: var(--tone); overflow: hidden; }
 .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -364,6 +366,15 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
         <p class="acc-cap">Cinematic video for web, social, and ads.</p>
         <figure class="shot" style="--r: 1.778">
           <div class="frame"><video data-src="media/motion/01.mp4" data-poster="media/motion/01.jpg" muted loop playsinline preload="metadata" aria-label="Acura Integra Type S details in a showroom"></video></div>
+        </figure>
+      </div></div></div>
+    </div>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-ai-video" id="head-ai-video">AI Video</button></h2>
+      <div class="acc-panel" id="panel-ai-video" role="region" aria-labelledby="head-ai-video" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">Leveraging AI to bring ideas to life within budget constraints.</p>
+        <figure class="shot" style="--r: 0.5625">
+          <div class="frame"><video data-src="media/motion/ai-horsepower.mp4" data-poster="media/motion/ai-horsepower.jpg" muted loop playsinline preload="metadata" aria-label="Real footage of a car in a showroom cuts to an AI-generated horse walking through the same space, then AI close-ups of its hooves, coat and eye"></video></div>
         </figure>
       </div></div></div>
     </div>
