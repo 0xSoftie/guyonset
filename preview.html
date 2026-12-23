@@ -109,7 +109,12 @@ a { color: inherit; }
 html { overflow-anchor: none; } /* panels grow downward; the browser must not re-anchor the page on what's below */
 #work .divider { margin-bottom: clamp(28px, 4vw, 48px); }
 .acc-title { margin: 0; font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(24px, 3.2vw, 46px); line-height: 1; letter-spacing: -0.03em; }
-.acc-item + .acc-item .acc-title { margin-top: .14em; }
+/* a thin rule between headers so each one reads as its own tappable row */
+.acc-item + .acc-item { border-top: 1px solid var(--rule); }
+.acc-title { padding: .22em 0; }
+.sub2.nudge { margin-top: clamp(14px, 1.6vw, 22px); }
+.sub2.nudge a { color: inherit; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; transition: color 150ms ease; }
+@media (hover: hover) { .sub2.nudge a:hover { color: var(--marker); } }
 .acc-head { display: block; width: fit-content; max-width: 100%; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-variation-settings: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; transition: color 150ms ease; -webkit-tap-highlight-color: transparent; }
 @media (hover: hover) { .acc-head:hover { color: var(--marker); } }
 .acc-head[aria-expanded="true"] { color: var(--marker); }
@@ -291,12 +296,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     <h1 class="headline" id="wm">I'm Guy.</h1>
     <div class="hero-row">
       <div>
-        <p class="sub">I'm a photographer and videographer in Dallas.</p>
-        <p class="sub2">I also step in as digitech, grip or PA when a set needs it.</p>
+        <p class="sub">A creative generalist in Dallas who does a bit of everything.</p>
+        <p class="sub2">When I'm not shooting for my own clients, I'm on set as a PA or in another support role.</p>
+        <p class="sub2 nudge"><a href="#work">See my work below.</a> <a href="mailto:guy@guyonset.com">Say hi</a> if you want.</p>
       </div>
       <div class="side">
         <p class="circled" id="avail">Booking January and February</p>
-        <p class="small">For brands and small businesses across Dallas–Fort Worth.</p>
       </div>
     </div>
   </section>
