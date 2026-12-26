@@ -217,8 +217,11 @@ html { overflow-anchor: none; } /* panels grow downward; the browser must not re
 .stills-pair.stills-one { grid-template-columns: minmax(0, 1fr); width: min(100%, 560px, (100vh - var(--chrome)) * 0.8); width: min(100%, 560px, (100svh - var(--chrome)) * 0.8); }
 .slides { margin: 0; }
 .slides .frame { border: 0; padding: 0; width: 100%; display: block; cursor: zoom-in; }
-.slides img { opacity: 0; }
-.slides img.on { opacity: 1; }
+.slides img { opacity: 0; transition: opacity .2s ease; }
+/* 0.2s fade: the new still fades in on top while the old one stays put underneath, so the frame never dips to black */
+.slides img.on { opacity: 1; z-index: 1; }
+.slides img.prev { opacity: 1; transition: none; }
+@media (prefers-reduced-motion: reduce) { .slides img { transition: none; } }
 
 /* ---------- contact ---------- */
 .contact { padding-bottom: clamp(80px, 12vw, 160px); }
@@ -348,18 +351,19 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
               <img class="on" src="media/stills/17-sm.jpg" srcset="media/stills/17-sm.jpg 800w, media/stills/17.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Black Acura Integra Type S at night under the lit Hiley sign" loading="lazy" decoding="async">
               <img src="media/stills/41-sm.jpg" srcset="media/stills/41-sm.jpg 800w, media/stills/41.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Corvette taillights and spoiler below the Acura logo on the showroom wall" loading="lazy" decoding="async">
               <img src="media/stills/19-sm.jpg" srcset="media/stills/19-sm.jpg 800w, media/stills/19.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Acura steering wheel with sunlight flaring through the cabin" loading="lazy" decoding="async">
+              <img src="media/stills/40-sm.jpg" srcset="media/stills/40-sm.jpg 800w, media/stills/40.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Rear wheel and exhaust of a grey Corvette in the Hiley showroom" loading="lazy" decoding="async">
               <img src="media/stills/38-sm.jpg" srcset="media/stills/38-sm.jpg 800w, media/stills/38.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Technician working under a grey Acura on a lift in the service bay" loading="lazy" decoding="async">
+              <img src="media/stills/18-sm.jpg" srcset="media/stills/18-sm.jpg 800w, media/stills/18.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Michelin Pilot Sport tire sidewall and wheel spoke, close up" loading="lazy" decoding="async">
               <img src="media/stills/42-sm.jpg" srcset="media/stills/42-sm.jpg 800w, media/stills/42.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Man with a mustache reaching for the sunroof of a blue Acura" loading="lazy" decoding="async">
               <img src="media/stills/23-sm.jpg" srcset="media/stills/23-sm.jpg 800w, media/stills/23.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Red Loverboy cap held up against a blue sky" loading="lazy" decoding="async">
+              <img src="media/stills/27-sm.jpg" srcset="media/stills/27-sm.jpg 800w, media/stills/27.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="White Aug 11 cap with a red script patch on a brown backdrop" loading="lazy" decoding="async">
               <img src="media/stills/22-sm.jpg" srcset="media/stills/22-sm.jpg 800w, media/stills/22.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Black and yellow Les Temps des Fleurs cap floating on a cream backdrop" loading="lazy" decoding="async">
               <img src="media/stills/25-sm.jpg" srcset="media/stills/25-sm.jpg 800w, media/stills/25.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Two white Aug 11 caps stacked on concrete in hard sun" loading="lazy" decoding="async">
+              <img src="media/stills/28-sm.jpg" srcset="media/stills/28-sm.jpg 800w, media/stills/28.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Two camo Loverboy caps stacked on a cream backdrop" loading="lazy" decoding="async">
               <img src="media/stills/24-sm.jpg" srcset="media/stills/24-sm.jpg 800w, media/stills/24.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Tan Give Me a Break cap on sunlit concrete" loading="lazy" decoding="async">
               <img src="media/stills/13-sm.jpg" srcset="media/stills/13-sm.jpg 800w, media/stills/13.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Camo Aug 11 cap with Darlin' embroidered across the front" loading="lazy" decoding="async">
               <img src="media/stills/33-sm.jpg" srcset="media/stills/33-sm.jpg 800w, media/stills/33.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="White husky mix with one blue eye at the Saving Hope adoption drive" loading="lazy" decoding="async">
               <img src="media/stills/34-sm.jpg" srcset="media/stills/34-sm.jpg 800w, media/stills/34.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Tan and white puppy resting its head on its paws in a Saving Hope collar" loading="lazy" decoding="async">
-              <img src="media/stills/36-sm.jpg" srcset="media/stills/36-sm.jpg 800w, media/stills/36.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Big fluffy rescue dog on a pink leash, tongue out" loading="lazy" decoding="async">
-              <img src="media/stills/32-sm.jpg" srcset="media/stills/32-sm.jpg 800w, media/stills/32.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="White rescue dog licking its nose, with a small pup behind it in a pen" loading="lazy" decoding="async">
-              <img src="media/stills/35-sm.jpg" srcset="media/stills/35-sm.jpg 800w, media/stills/35.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Brown and white rescue dog sitting in front of a wire pen" loading="lazy" decoding="async">
             </button>
           </figure>
         </div>
@@ -472,7 +476,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     lb.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
   })();
 
-  // Stills slideshows: each frame shows a new still every 0.8 seconds while on screen; still for reduced-motion visitors.
+  // Stills slideshows: each frame fades (0.2s) to a new still every 0.8 seconds while on screen; still for reduced-motion visitors.
   // One shared clock takes the frames in turn, so they stay half a beat apart and never change together.
   (function () {
     var STEP = 800, tick = 0;
@@ -485,7 +489,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
         var ims = box.querySelectorAll("img"), now = box.querySelector("img.on");
         var next = ims[(Array.prototype.indexOf.call(ims, now) + 1) % ims.length];
         if (!next.complete) return;  // hold the current still rather than flash an empty frame
-        now.classList.remove("on"); next.classList.add("on");
+        now.classList.remove("on"); now.classList.add("prev"); next.classList.add("on");
+        setTimeout(function () { now.classList.remove("prev"); }, 260);
       };
     });
     if (shows.length) setInterval(function () { shows[tick++ % shows.length](); }, STEP / shows.length);
