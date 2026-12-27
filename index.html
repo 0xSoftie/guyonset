@@ -73,6 +73,8 @@ a { color: inherit; }
 .side p { margin: 0; }
 .side .muted { color: var(--muted); }
 .circled { position: relative; display: inline-block; font-weight: 700; padding: 2px 4px; margin-bottom: 6px; }
+/* .side p zeroes margins, so this needs the extra class to keep the loop clear of the line below. */
+.side .circled { margin-bottom: 8px; }
 @media (max-width: 760px) { .hero-row { grid-template-columns: 1fr; } }
 .headline { margin: 0; max-width: 21ch; font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(32px, 4.8vw, 80px); line-height: .92; letter-spacing: -0.035em; text-wrap: balance; }
 
@@ -93,18 +95,46 @@ a { color: inherit; }
 .motion-wrap { padding-bottom: clamp(72px, 10vw, 140px); }
 .shot { margin: 0 auto; width: min(100%, 1200px, calc((100svh - var(--chrome)) * var(--r))); }
 @supports not (height: 100svh) { .shot { width: min(100%, 1200px, calc((100vh - var(--chrome)) * var(--r))); } }
+/* the tall AI clip leaves room for its header and caption, so the whole frame fits on one screen */
+#panel-ai-video .shot { width: min(100%, calc((100vh - var(--chrome) - 140px) * var(--r))); width: min(100%, calc((100svh - var(--chrome) - 140px) * var(--r))); }
 .edge { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--edge); font-size: 12px; font-weight: 600; font-variation-settings: var(--cond); letter-spacing: .03em; font-variant-numeric: tabular-nums; }
 .frame { position: relative; aspect-ratio: var(--r); max-width: 100%; background: var(--tone); overflow: hidden; }
 .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Social: three 9:16 loops side by side in their own section below the main loop, drone in the middle. */
-#motion .shot + .shot { margin-top: clamp(16px, 2vw, 28px); }
-.pair { display: flex; justify-content: center; gap: clamp(10px, 1.4vw, 18px); }
-.pair .shot { margin: 0; flex: 0 1 auto; width: min(calc((100% - 2 * clamp(10px, 1.4vw, 18px)) / 3), calc((100svh - var(--chrome)) * var(--r))); }
-@supports not (height: 100svh) { .pair .shot { width: min(calc((100% - 2 * clamp(10px, 1.4vw, 18px)) / 3), calc((100vh - var(--chrome)) * var(--r))); } }
 .shot figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-top: 12px; font-size: 15px; line-height: 1.35; }
 .shot figcaption b { font-weight: 700; }
 .shot figcaption span { color: var(--muted); }
 
+
+/* ---------- work accordion: five headers read as one tight list; one panel open at a time ---------- */
+html { overflow-anchor: none; } /* panels grow downward; the browser must not re-anchor the page on what's below */
+#work .divider { margin-bottom: clamp(28px, 4vw, 48px); }
+.acc-title { margin: 0; font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(24px, 3.2vw, 46px); line-height: 1; letter-spacing: -0.03em; }
+/* a thin rule between headers so each one reads as its own tappable row */
+.acc-item + .acc-item { border-top: 1px solid var(--rule); }
+.acc-title { padding: .22em 0; }
+.sub2.nudge { margin-top: clamp(14px, 1.6vw, 22px); }
+.sub2.nudge a { color: inherit; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; transition: color 150ms ease; }
+@media (hover: hover) { .sub2.nudge a:hover { color: var(--marker); } }
+.acc-head { display: block; width: fit-content; max-width: 100%; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-variation-settings: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; transition: color 150ms ease; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .acc-head:hover { color: var(--marker); } }
+.acc-head[aria-expanded="true"] { color: var(--marker); }
+.acc-head:focus-visible { color: var(--marker); outline: 2px solid var(--marker); outline-offset: 2px; }
+/* phones: bigger type, so the 44px tap targets below still read as one tight list */
+@media (max-width: 760px) { .acc-title { font-size: clamp(30px, 8.7vw, 40px); } }
+/* touch: a 44px target on every header */
+@media (pointer: coarse), (max-width: 760px) {
+  .acc-item + .acc-item .acc-title { margin-top: 0; }
+  .acc-head { display: flex; align-items: center; width: 100%; min-height: 44px; }
+}
+.acc-panel { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; transition: grid-template-rows 450ms cubic-bezier(.4, 0, .2, 1); }
+.acc-panel.open { grid-template-rows: 1fr; }
+.acc-clip { min-height: 0; overflow: hidden; opacity: 0; transition: opacity 300ms ease; }
+.acc-panel.open .acc-clip { opacity: 1; transition: opacity 400ms ease 80ms; }
+.acc-panel.settled .acc-clip { overflow: visible; } /* once open, the phone's glow and side buttons aren't cropped */
+.acc-body { padding-block: 14px clamp(40px, 5vw, 64px); }
+.acc-cap { margin: 0 0 clamp(20px, 2.4vw, 32px); color: var(--muted); font-size: 15px; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .acc-head, .acc-panel, .acc-clip, .acc-panel.open .acc-clip { transition: none; } }
 
 /* Lightbox */
 .lb { border: 0; padding: 0; margin: 0; width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; background: rgba(0,0,0,.94); color: var(--ink); }
@@ -118,29 +148,79 @@ a { color: inherit; }
 .lb .next { right: 4px; top: 50%; transform: translateY(-50%); font-size: 28px; }
 .lb .n { position: absolute; bottom: max(14px, env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); color: var(--edge); font-size: 12px; font-weight: 600; font-variation-settings: var(--cond); letter-spacing: .03em; }
 
-/* Section copy: a headline and one muted line, set to the width of the work below it. */
-.copy { max-width: min(1200px, calc((100svh - var(--chrome)) * 1.778)); margin: 0 auto clamp(24px, 3vw, 40px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 12px clamp(24px, 5vw, 80px); align-items: end; }
+/* Section copy: a headline and one muted line, starting on the page's left edge like the hero and contact. */
+.copy { margin: 0 0 clamp(24px, 3vw, 40px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 12px clamp(24px, 5vw, 80px); align-items: end; }
 .copy h2 { margin: 0; font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(24px, 3.2vw, 46px); line-height: .95; letter-spacing: -0.03em; text-wrap: balance; max-width: 16ch; }
 .copy p { margin: 0; color: var(--muted); max-width: 34ch; }
 @media (max-width: 760px) { .copy { grid-template-columns: 1fr; } }
-.pair { max-width: min(1200px, calc((100svh - var(--chrome)) * 1.778)); margin-inline: auto; }
-.pair .shot figcaption { justify-content: flex-start; font-size: 14px; color: var(--muted); letter-spacing: .02em; }
+/* Phone mockup (PBS reel): near-black body revealed only by rim light */
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+/* The phone is the centrepiece below the heading, with the client line under it; spacing matches the other sections. */
+.phone-stage { display: grid; justify-items: center; }
+/* Quiet client name under a piece of work: the line under the phone and the label under each slideshow. */
+.client-line { margin: clamp(18px, 2vw, 28px) 0 0; color: #fff; font-size: clamp(12px, 3.33vw, 15px); line-height: 1.4; white-space: nowrap; text-align: center; }
+.client-line > span, .clients [data-client].lit { opacity: .55; }
+.clients { display: grid; justify-items: center; }
+/* one name at a time, stacked in the same spot; it crossfades as the feed moves to the next client. Same white-at-55% as the scroll arrow under the logo. */
+.clients [data-client] { grid-area: 1 / 1; opacity: 0; transition: opacity .5s ease; }
+@media (prefers-reduced-motion: reduce) { .clients [data-client] { transition: none; } }
+/* Height is about 78% of the screen, capped at 820px tall and 58% of the screen's width; set as a width (x 0.5803) so cqw sizing inside works. */
+.shot.phone-shot { container-type: inline-size; margin: 0; width: min(45.26vh, 475.8px, 58vw); width: min(45.26svh, 475.8px, 58vw); }
+.phone-tilt { --tx: 0deg; --ty: 0deg; transform: perspective(1400px) rotateY(calc(12deg + var(--ty))) rotateX(calc(4deg + var(--tx))) scale(.965); transform-origin: 50% 50%; transition: transform 600ms cubic-bezier(.2,.7,.2,1); will-change: transform; }
+.phone { position: relative; aspect-ratio: 1 / 1.7233; border-radius: 13.5cqw; background: #0a0a0a; padding: 3.5cqw; box-shadow: 0 0 9cqw rgba(255,255,255,.045), 0 0 1.5cqw rgba(255,255,255,.03); }
+.phone::before { animation: phone-glint 8s linear infinite; }
+.phone::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 3;
+  background: conic-gradient(from calc(var(--a) - 45deg), rgba(255,255,255,1) 0deg, rgba(255,255,255,.55) 18deg, rgba(255,255,255,.14) 60deg, rgba(255,255,255,.09) 120deg, rgba(255,255,255,.5) 172deg, rgba(255,255,255,.09) 220deg, rgba(255,255,255,.09) 300deg, rgba(255,255,255,.55) 342deg, rgba(255,255,255,1) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+@keyframes phone-glint { to { --a: 360deg; } }
+.phone .scr { position: relative; width: 100%; height: 100%; border-radius: 10.4cqw; overflow: hidden; background: #000; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(#fff, #000); }
+/* Feed: every clip fills the screen; only the current one (and the one leaving, mid-swipe) is shown. */
+.phone .feed { position: absolute; inset: 0; }
+/* The wrapper is what gets shown and swiped; the video inside is never toggled or transformed. */
+.phone .slide { position: absolute; inset: 0; visibility: hidden; -webkit-transform: translateZ(0); transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.phone .slide.on { visibility: visible; }
+.phone .slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.phone .next-clip { position: absolute; inset: 0; z-index: 3; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* keyboard focus rings the handset, not the picture */
+.phone .next-clip:focus-visible { outline: none; }
+.phone:has(.next-clip:focus-visible) { outline: 2px solid var(--ink); outline-offset: 5px; }
+.phone .scr::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(calc(135deg + var(--gl, 0deg)), rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 40%); }
+.phone .isl { position: absolute; z-index: 2; top: 3%; left: 50%; width: 28%; height: 3%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+.phone .btn { position: absolute; width: max(2px, .7cqw); background: #0a0a0a; border-radius: 1px; }
+.phone .btn.l { right: 100%; box-shadow: -1px 0 0 rgba(255,255,255,.12); }
+.phone .btn.r { left: 100%; box-shadow: 1px 0 0 rgba(255,255,255,.12); }
+@media (prefers-reduced-motion: reduce) { .phone::before { animation: none; } .phone-tilt { transition: none; } }
+/* Touch devices: the phone sits flat, with no 3D or mask around the videos (iOS Safari glitches on both). */
+@media (hover: none), (pointer: coarse) {
+  .phone-tilt { transform: none; transition: none; will-change: auto; }
+  .phone .scr { -webkit-mask-image: none; -webkit-transform: translateZ(0); transform: translateZ(0); }
+}
 
 /* How it works: three numbered steps across the width of the work. */
 .how { padding-bottom: clamp(72px, 10vw, 140px); }
-.steps { list-style: none; margin: 0 auto; padding: 0; max-width: min(1200px, calc((100svh - var(--chrome)) * 1.778)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 56px); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 56px); }
 .steps li { border-top: 1px solid var(--rule); padding-top: 16px; }
 .steps b { display: block; color: var(--marker); font-weight: 800; font-variation-settings: var(--wide); font-size: clamp(28px, 3vw, 44px); line-height: 1; margin-bottom: 12px; }
 .steps p { margin: 0; max-width: 30ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.4; }
+/* the "just say hi" line sits on its own under the three numbered steps */
+.steps-aside { margin: clamp(32px, 4vw, 48px) 0 0; max-width: 46ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.4; color: var(--muted); }
 @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
 #how .copy h2 { max-width: 26ch; }
 .side .small { color: var(--muted); max-width: 30ch; font-size: 15px; line-height: 1.4; }
 
-/* Stills: one 4:5 frame that steps through the set every half second; tap to see the current frame whole. */
-.slides { cursor: zoom-in; }
+/* Stills: two 4:5 frames side by side (cars, products), each stepping through its set every half second; tap to see the current frame whole.
+   The pair's width follows the screen height so a frame stays well under 80% of it. Phones stack them. */
+.stills-pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(12px, 1.6vw, 24px); row-gap: 40px; margin: 0 auto; width: min(100%, 1320px, max(640px, (100vh - var(--chrome)) * 1.9)); width: min(100%, 1320px, max(640px, (100svh - var(--chrome)) * 1.9)); }
+@media (max-width: 699px) { .stills-pair { grid-template-columns: minmax(0, 1fr); width: 100%; } }
+/* one best-of slideshow: a single centered frame, never taller than the screen */
+.stills-pair.stills-one { grid-template-columns: minmax(0, 1fr); width: min(100%, 560px, (100vh - var(--chrome)) * 0.8); width: min(100%, 560px, (100svh - var(--chrome)) * 0.8); }
+.slides { margin: 0; }
 .slides .frame { border: 0; padding: 0; width: 100%; display: block; cursor: zoom-in; }
-.slides img { opacity: 0; }
-.slides img.on { opacity: 1; }
+.slides img { opacity: 0; transition: opacity .2s ease; }
+/* 0.2s fade: the new still fades in on top while the old one stays put underneath, so the frame never dips to black */
+.slides img.on { opacity: 1; z-index: 1; }
+.slides img.prev { opacity: 1; transition: none; }
+@media (prefers-reduced-motion: reduce) { .slides img { transition: none; } }
 
 /* ---------- contact ---------- */
 .contact { padding-bottom: clamp(80px, 12vw, 160px); }
@@ -212,7 +292,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
   <header class="top" id="top-nav">
     <nav aria-label="Sections">
-      <a href="#social">Work</a>
+      <a href="#work">Work</a>
       <a href="#how">Book a shoot</a>
       <a href="mailto:guy@guyonset.com">Contact</a>
     </nav>
@@ -223,86 +303,108 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     <div class="hero-row">
       <div>
         <p class="sub">I'm a photographer and videographer in Dallas.</p>
-        <p class="sub2">I also step in as digitech, grip or PA when a set needs it.</p>
-      </div>
-      <div class="side">
-        <p class="circled" id="avail">Booking December and January</p>
-        <p class="small">For brands and small businesses across Dallas–Fort Worth.</p>
+        <p class="sub2">I work for brands and small businesses across Dallas–Fort Worth.</p>
+        <p class="sub2">When I'm not shooting for my own clients, I'm on set as a PA or in another support role.</p>
+        <p class="sub2 nudge"><a href="#work">See my work below</a>,<br>or <a href="mailto:guy@guyonset.com">say hi</a> if you want.</p>
       </div>
     </div>
   </section>
 
-  <section id="social" class="motion-wrap" aria-labelledby="social-h">
+  <section id="work" class="motion-wrap" aria-label="Work">
     <div class="divider"></div>
-    <div class="copy">
-      <h2 id="social-h">All sides of your business.</h2>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-social-video" id="head-social-video">Social Video</button></h2>
+      <div class="acc-panel" id="panel-social-video" role="region" aria-labelledby="head-social-video" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">High and low polish vertical video for social channels</p>
+        <div class="phone-stage">
+          <figure class="shot phone-shot" style="--r: 0.5803">
+            <div class="phone-tilt"><div class="phone">
+              <i class="btn l" style="top:17%;height:3%"></i><i class="btn l" style="top:23%;height:6%"></i><i class="btn l" style="top:31%;height:6%"></i><i class="btn r" style="top:26%;height:9%"></i>
+              <div class="scr"><i class="isl"></i><div class="feed">
+                <div class="slide on"><video data-client="pbs" data-dwell="3.00" data-hold data-src="media/motion/09.mp4?v=2" data-poster="media/motion/09.jpg?v=2" muted playsinline preload="metadata" aria-label="Cocktails and shakers in red circles for Punch Bowl Social"></video></div>
+                <div class="slide"><video data-client="pbs" data-dwell="3.3" data-hold data-src="media/motion/feed-aperol.mp4" data-poster="media/motion/feed-aperol.jpg" muted playsinline preload="metadata" aria-label="Aperol spritz poured and garnished with an orange slice on a terracotta backdrop"></video></div>
+                <div class="slide"><video data-client="pinstripes" data-dwell="1.9" data-hold data-src="media/motion/feed-pbs-dryjan.mp4" data-poster="media/motion/feed-pbs-dryjan.jpg" muted playsinline preload="metadata" aria-label="Two cans clinking over a bucket of iced drinks for a Pinstripes Dry January post"></video></div>
+                <div class="slide"><video data-client="peoples" data-dwell="4.6" data-hold data-src="media/motion/10.mp4?v=3" data-poster="media/motion/10.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples jewelry: layered necklaces, rings and earrings on a model"></video></div>
+                <div class="slide"><video data-client="peoples" data-dwell="2.8" data-src="media/motion/11.mp4?v=3" data-poster="media/motion/11.jpg?v=3" muted playsinline preload="metadata" aria-label="Peoples watch, rings and chain on a man in black"></video></div>
+                <div class="slide"><video data-client="hiley" data-dwell="2.4" data-hold data-src="media/motion/feed-hiley-showroom.mp4?v=3" data-poster="media/motion/feed-hiley-showroom.jpg?v=3" muted playsinline preload="metadata" aria-label="Black Corvette in an Acura showroom"></video></div>
+                <div class="slide"><video data-client="hiley" data-dwell="3.5" data-hold data-src="media/motion/feed-hiley-integra-details.mp4" data-poster="media/motion/feed-hiley-integra-details.jpg" muted playsinline preload="metadata" aria-label="Blue Acura Integra details: door handle, wheel and A-Spec badge"></video></div>
+                <div class="slide"><video data-client="hiley" data-dwell="3.1" data-hold data-src="media/motion/feed-hiley-integra-grille.mp4" data-poster="media/motion/feed-hiley-integra-grille.jpg" muted playsinline preload="metadata" aria-label="Acura emblem on the grille of a blue Integra"></video></div>
+              </div></div>
+            </div></div>
+          </figure>
+          <p class="client-line clients" id="clients" aria-hidden="true">
+            <span data-client="pbs" class="lit">Punch Bowl Social</span>
+            <span data-client="pinstripes">Pinstripes</span>
+            <span data-client="peoples">Peoples Jewellers</span>
+            <span data-client="hiley">Hiley Acura</span>
+          </p>
+        </div>
+      </div></div></div>
     </div>
-    <div class="pair">
-      <figure class="shot" style="--r: 0.5625">
-        <div class="frame"><video src="media/motion/02.mp4" poster="media/motion/02.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Black Corvette in an Acura showroom"></video></div>
-      </figure>
-      <figure class="shot" style="--r: 0.5625">
-        <div class="frame"><video src="media/motion/04.mp4" poster="media/motion/04.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Drone view of the Hiley Acura dealership and lot"></video></div>
-      </figure>
-      <figure class="shot" style="--r: 0.5625">
-        <div class="frame"><video src="media/motion/03.mp4" poster="media/motion/03.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Technicians working on Acuras in the service center"></video></div>
-      </figure>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-photography" id="head-photography">Photography</button></h2>
+      <div class="acc-panel" id="panel-photography" role="region" aria-labelledby="head-photography" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">Product, people, and places.</p>
+        <div class="stills-pair stills-one" style="--r: 0.8">
+          <figure class="slides">
+            <button class="frame" type="button" aria-label="View this still larger">
+              <img class="on" src="media/stills/17-sm.jpg" srcset="media/stills/17-sm.jpg 800w, media/stills/17.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Black Acura Integra Type S at night under the lit Hiley sign" loading="lazy" decoding="async">
+              <img src="media/stills/41-sm.jpg" srcset="media/stills/41-sm.jpg 800w, media/stills/41.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Corvette taillights and spoiler below the Acura logo on the showroom wall" loading="lazy" decoding="async">
+              <img src="media/stills/19-sm.jpg" srcset="media/stills/19-sm.jpg 800w, media/stills/19.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Acura steering wheel with sunlight flaring through the cabin" loading="lazy" decoding="async">
+              <img src="media/stills/40-sm.jpg" srcset="media/stills/40-sm.jpg 800w, media/stills/40.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Rear wheel and exhaust of a grey Corvette in the Hiley showroom" loading="lazy" decoding="async">
+              <img src="media/stills/38-sm.jpg" srcset="media/stills/38-sm.jpg 800w, media/stills/38.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Technician working under a grey Acura on a lift in the service bay" loading="lazy" decoding="async">
+              <img src="media/stills/18-sm.jpg" srcset="media/stills/18-sm.jpg 800w, media/stills/18.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Michelin Pilot Sport tire sidewall and wheel spoke, close up" loading="lazy" decoding="async">
+              <img src="media/stills/42-sm.jpg" srcset="media/stills/42-sm.jpg 800w, media/stills/42.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Man with a mustache reaching for the sunroof of a blue Acura" loading="lazy" decoding="async">
+              <img src="media/stills/23-sm.jpg" srcset="media/stills/23-sm.jpg 800w, media/stills/23.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Red Loverboy cap held up against a blue sky" loading="lazy" decoding="async">
+              <img src="media/stills/27-sm.jpg" srcset="media/stills/27-sm.jpg 800w, media/stills/27.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="White Aug 11 cap with a red script patch on a brown backdrop" loading="lazy" decoding="async">
+              <img src="media/stills/22-sm.jpg" srcset="media/stills/22-sm.jpg 800w, media/stills/22.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Black and yellow Les Temps des Fleurs cap floating on a cream backdrop" loading="lazy" decoding="async">
+              <img src="media/stills/25-sm.jpg" srcset="media/stills/25-sm.jpg 800w, media/stills/25.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Two white Aug 11 caps stacked on concrete in hard sun" loading="lazy" decoding="async">
+              <img src="media/stills/28-sm.jpg" srcset="media/stills/28-sm.jpg 800w, media/stills/28.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Two camo Loverboy caps stacked on a cream backdrop" loading="lazy" decoding="async">
+              <img src="media/stills/24-sm.jpg" srcset="media/stills/24-sm.jpg 800w, media/stills/24.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Tan Give Me a Break cap on sunlit concrete" loading="lazy" decoding="async">
+              <img src="media/stills/13-sm.jpg" srcset="media/stills/13-sm.jpg 800w, media/stills/13.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Camo Aug 11 cap with Darlin' embroidered across the front" loading="lazy" decoding="async">
+              <img src="media/stills/33-sm.jpg" srcset="media/stills/33-sm.jpg 800w, media/stills/33.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="White husky mix with one blue eye at the Saving Hope adoption drive" loading="lazy" decoding="async">
+              <img src="media/stills/34-sm.jpg" srcset="media/stills/34-sm.jpg 800w, media/stills/34.jpg 1600w" sizes="(max-width: 700px) 100vw, 560px" alt="Tan and white puppy resting its head on its paws in a Saving Hope collar" loading="lazy" decoding="async">
+            </button>
+          </figure>
+        </div>
+      </div></div></div>
     </div>
-  </section>
-
-  <section id="stills" class="motion-wrap" aria-labelledby="stills-h">
-    <div class="divider"></div>
-    <div class="copy">
-      <h2 id="stills-h">Product photos, on location or in the studio.</h2>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-videography" id="head-videography">Videography</button></h2>
+      <div class="acc-panel" id="panel-videography" role="region" aria-labelledby="head-videography" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">Full-size video for web, social, ads, and activations.</p>
+        <figure class="shot" style="--r: 1.778">
+          <div class="frame"><video data-src="media/motion/01.mp4" data-poster="media/motion/01.jpg" muted loop playsinline preload="metadata" aria-label="Acura Integra Type S details in a showroom"></video></div>
+        </figure>
+      </div></div></div>
     </div>
-    <figure class="shot slides" style="--r: 0.8">
-      <button class="frame" type="button" id="slides" aria-label="View this still larger">
-        <img src="media/stills/01-sm.jpg?v=8" srcset="media/stills/01-sm.jpg?v=8 800w, media/stills/01.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Blue Acura headlight and front bumper" class="on" decoding="async">
-        <img src="media/stills/02-sm.jpg?v=8" srcset="media/stills/02-sm.jpg?v=8 800w, media/stills/02.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Red leather Acura Type S seat in a showroom" decoding="async">
-        <img src="media/stills/03-sm.jpg?v=8" srcset="media/stills/03-sm.jpg?v=8 800w, media/stills/03.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Acura wheel hub and logo in black and white" decoding="async">
-        <img src="media/stills/04-sm.jpg?v=8" srcset="media/stills/04-sm.jpg?v=8 800w, media/stills/04.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Engine start button lit against black trim" decoding="async">
-        <img src="media/stills/05-sm.jpg?v=8" srcset="media/stills/05-sm.jpg?v=8 800w, media/stills/05.jpg?v=9 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Red door panel and speaker inside an Acura" decoding="async">
-        <img src="media/stills/06-sm.jpg?v=8" srcset="media/stills/06-sm.jpg?v=8 800w, media/stills/06.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Type S badge on a blue Acura" decoding="async">
-        <img src="media/stills/07-sm.jpg?v=8" srcset="media/stills/07-sm.jpg?v=8 800w, media/stills/07.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Acura digital gauge cluster and steering column" decoding="async">
-        <img src="media/stills/08-sm.jpg?v=8" srcset="media/stills/08-sm.jpg?v=8 800w, media/stills/08.jpg?v=8 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Acura wheel beside a grille on the showroom floor" decoding="async">
-        <img src="media/stills/09-sm.jpg?v=2" srcset="media/stills/09-sm.jpg?v=2 800w, media/stills/09.jpg?v=2 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Mustard corduroy Aug 11 cap on a brown backdrop" decoding="async">
-        <img src="media/stills/12-sm.jpg" srcset="media/stills/12-sm.jpg 800w, media/stills/12.jpg 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Aug 11 lettering stitched on mustard corduroy" decoding="async">
-        <img src="media/stills/13-sm.jpg" srcset="media/stills/13-sm.jpg 800w, media/stills/13.jpg 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Camo Darlin cap floating on a vanilla backdrop" decoding="async">
-        <img src="media/stills/14-sm.jpg" srcset="media/stills/14-sm.jpg 800w, media/stills/14.jpg 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="White LA logo on a mustard corduroy cap" decoding="async">
-        <img src="media/stills/15-sm.jpg" srcset="media/stills/15-sm.jpg 800w, media/stills/15.jpg 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="Stack of four Aug 11 caps on a brown backdrop" decoding="async">
-        <img src="media/stills/16-sm.jpg" srcset="media/stills/16-sm.jpg 800w, media/stills/16.jpg 1600w" sizes="(max-width: 700px) 100vw, 640px" alt="White Aug 11 trucker cap with a stitched A logo" decoding="async">
-      </button>
-    </figure>
-  </section>
-
-  <section id="motion" class="motion-wrap" aria-labelledby="motion-h">
-    <div class="divider"></div>
-    <div class="copy">
-      <h2 id="motion-h">Cinematic video for web, social, and ads.</h2>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-ai-video" id="head-ai-video">AI Video</button></h2>
+      <div class="acc-panel" id="panel-ai-video" role="region" aria-labelledby="head-ai-video" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">Leveraging AI to bring ideas to life through a mixed-asset approach.</p>
+        <figure class="shot" style="--r: 0.5625">
+          <div class="frame"><video data-src="media/motion/ai-horsepower.mp4" data-poster="media/motion/ai-horsepower.jpg" muted loop playsinline preload="metadata" aria-label="Real footage of a car in a showroom cuts to an AI-generated horse walking through the same space, then AI close-ups of its hooves, coat and eye"></video></div>
+        </figure>
+      </div></div></div>
     </div>
-    <figure class="shot" style="--r: 1.778">
-      <div class="frame"><video src="media/motion/01.mp4" poster="media/motion/01.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Acura Integra Type S details in a showroom"></video></div>
-    </figure>
-  </section>
-
-  <section id="drone" class="motion-wrap" aria-labelledby="drone-h">
-    <div class="divider"></div>
-    <div class="copy">
-      <h2 id="drone-h">Drone photo and video.</h2>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-drone" id="head-drone">Drone</button></h2>
+      <div class="acc-panel" id="panel-drone" role="region" aria-labelledby="head-drone" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">Aerial photography and videography, FAA Part 107 Certified.</p>
+        <figure class="shot" style="--r: 1.778">
+          <div class="frame"><video data-src="media/motion/drone-cut.mp4" data-poster="media/motion/drone-cut.jpg" muted loop playsinline preload="metadata" aria-label="Drone views of a graffiti park, a high overhead of the surrounding blocks, and the Saving Hope property from above"></video></div>
+        </figure>
+      </div></div></div>
     </div>
-    <figure class="shot" style="--r: 1.778">
-      <div class="frame"><video src="media/motion/07.mp4" poster="media/motion/07.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Guy flying a drone, then drone views of a warehouse lot and a property under construction"></video></div>
-    </figure>
-  </section>
-
-  <section id="bts" class="motion-wrap" aria-labelledby="bts-h">
-    <div class="divider"></div>
-    <div class="copy">
-      <h2 id="bts-h">BTS, shot for social.</h2>
+    <div class="acc-item">
+      <h2 class="acc-title"><button class="acc-head" type="button" aria-expanded="false" aria-controls="panel-bts" id="head-bts">BTS</button></h2>
+      <div class="acc-panel" id="panel-bts" role="region" aria-labelledby="head-bts" hidden><div class="acc-clip"><div class="acc-body">
+        <p class="acc-cap">Capturing more from every shoot.</p>
+        <figure class="shot" style="--r: 1.778">
+          <div class="frame"><video data-src="media/motion/05.mp4?v=9" data-poster="media/motion/05.jpg?v=9" muted loop playsinline preload="metadata" aria-label="Couples in a holiday jewelry campaign, on a rooftop and by a Christmas tree"></video></div>
+        </figure>
+      </div></div></div>
     </div>
-    <figure class="shot" style="--r: 1.778">
-      <div class="frame"><video src="media/motion/05.mp4?v=9" poster="media/motion/05.jpg?v=9" muted loop playsinline autoplay preload="metadata" aria-label="Couples in a holiday jewelry campaign, on a rooftop and by a Christmas tree"></video></div>
-    </figure>
   </section>
 
   <dialog class="lb" id="lb" aria-label="Still, enlarged">
@@ -323,6 +425,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       <li><b>2</b><p>What you need: photos, video, drone, iPhone content, production support, or a mix.</p></li>
       <li><b>3</b><p>Your budget range.</p></li>
     </ol>
+    <p class="steps-aside">Or just say hi and tell me about your day. I always want to meet cool people doing cool things.</p>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
@@ -333,7 +436,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
         <a class="big" href="mailto:guy@guyonset.com">guy@guyonset.com</a>
         <a class="big" href="https://instagram.com/guyonset" target="_blank" rel="noopener">@guyonset</a>
       </div>
-      <p class="offer"><b>Got a shoot? Let's talk.</b> Just want to say hi? Also great.</p>
     </div>
   </section>
 
@@ -352,7 +454,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   // Lightbox: tap a still to see it whole; arrows, swipe-free buttons, Esc or a tap outside closes.
   (function () {
     var lb = document.getElementById("lb"), im = document.getElementById("lb-img"), num = document.getElementById("lb-n");
-    var tiles = Array.prototype.slice.call(document.querySelectorAll("#slides img")), cur = 0;
+    var tiles = [], cur = 0;
     if (!lb.showModal) return;
     function show(k) {
       cur = (k + tiles.length) % tiles.length;
@@ -360,7 +462,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       im.src = t.srcset.split(", ")[1].split(" ")[0]; im.alt = t.alt;
       num.textContent = String(cur + 1).padStart(2, "0") + " / " + String(tiles.length).padStart(2, "0");
     }
-    document.getElementById("slides").addEventListener("click", function () { show(window.slideAt || 0); lb.showModal(); });
+    // Prev/next stay within the slideshow that was tapped.
+    document.querySelectorAll(".slides .frame").forEach(function (box) {
+      box.addEventListener("click", function () {
+        tiles = Array.prototype.slice.call(box.querySelectorAll("img"));
+        show(tiles.indexOf(box.querySelector("img.on"))); lb.showModal();
+      });
+    });
     document.getElementById("lb-x").addEventListener("click", function () { lb.close(); });
     document.getElementById("lb-prev").addEventListener("click", function (e) { e.stopPropagation(); show(cur - 1); });
     document.getElementById("lb-next").addEventListener("click", function (e) { e.stopPropagation(); show(cur + 1); });
@@ -368,47 +476,225 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     lb.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
   })();
 
-  // Stills slideshow: a new frame every half second while on screen; still for reduced-motion visitors.
+  // Stills slideshows: each frame fades (0.2s) to a new still every 0.8 seconds while on screen; still for reduced-motion visitors.
+  // One shared clock takes the frames in turn, so they stay half a beat apart and never change together.
   (function () {
-    var box = document.getElementById("slides"), ims = box.querySelectorAll("img"), k = 0, on = false;
-    window.slideAt = 0;
+    var STEP = 800, tick = 0;
     if (reduce) return;
-    setInterval(function () {
-      if (!on || document.hidden || document.querySelector("#lb[open]")) return;
-      ims[k].classList.remove("on"); k = (k + 1) % ims.length; ims[k].classList.add("on"); window.slideAt = k;
-    }, 500);
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; }, { threshold: 0.25 }).observe(box);
-    else on = true;
+    var shows = Array.prototype.map.call(document.querySelectorAll(".slides .frame"), function (box) {
+      var on = !("IntersectionObserver" in window);
+      if (!on) new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; }, { threshold: 0.25 }).observe(box);
+      return function () {
+        if (!on || !box.closest(".acc-item.is-open") || document.hidden || document.querySelector("#lb[open]")) return;
+        var ims = box.querySelectorAll("img"), now = box.querySelector("img.on");
+        var next = ims[(Array.prototype.indexOf.call(ims, now) + 1) % ims.length];
+        if (!next.complete) return;  // hold the current still rather than flash an empty frame
+        now.classList.remove("on"); now.classList.add("prev"); next.classList.add("on");
+        setTimeout(function () { now.classList.remove("prev"); }, 260);
+      };
+    });
+    if (shows.length) setInterval(function () { shows[tick++ % shows.length](); }, STEP / shows.length);
   })();
 
-  // Loops play only while on screen. Reduced-motion visitors get standard controls instead.
+  // Phone mockup: gentle mouse-follow tilt on fine pointers.
   (function () {
-    var vids = document.querySelectorAll("#motion video, #social video, #bts video, #drone video");
-    vids.forEach(function (v) { v.muted = true; });
-    if (reduce) { vids.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }); return; }
-    if ("IntersectionObserver" in window) {
+    var sec = document.getElementById("panel-social-video"), t = sec && sec.querySelector(".phone-tilt");
+    if (!t || reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    sec.addEventListener("pointermove", function (e) {
+      var b = sec.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+      t.style.setProperty("--ty", (x * 12).toFixed(2) + "deg"); t.style.setProperty("--tx", (-y * 12).toFixed(2) + "deg");
+      t.querySelector(".scr").style.setProperty("--gl", (x * 30).toFixed(1) + "deg");
+    });
+    sec.addEventListener("pointerleave", function () {
+      t.style.setProperty("--ty", "0deg"); t.style.setProperty("--tx", "0deg"); t.querySelector(".scr").style.setProperty("--gl", "0deg");
+    });
+  })();
+
+  // Videos carry data-src / data-poster so nothing downloads until their section is first opened.
+  function loadVideos(root) {
+    root.querySelectorAll("video[data-src]").forEach(function (v) {
+      v.poster = v.dataset.poster; v.src = v.dataset.src;
+      v.removeAttribute("data-src"); v.removeAttribute("data-poster");
+    });
+  }
+  function isOpen(el) { return !!el.closest(".acc-item.is-open"); }
+
+  // Loops play only while their section is open and they're on screen. Reduced-motion visitors get standard controls instead.
+  var syncLoops = (function () {
+    var vids = Array.prototype.slice.call(document.querySelectorAll("#work video:not(.phone video)"));
+    var shown = new Set(), hasIO = "IntersectionObserver" in window;
+    vids.forEach(function (v) { v.muted = true; if (reduce) v.controls = true; });
+    function sync(v) {
+      if (!isOpen(v)) v.pause();
+      else if (reduce) return;
+      else if (!hasIO || shown.has(v)) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else v.pause();
+    }
+    if (hasIO && !reduce) {
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); } else e.target.pause(); });
+        es.forEach(function (e) { if (e.intersectionRatio >= 0.25) shown.add(e.target); else shown.delete(e.target); sync(e.target); });
       }, { threshold: 0.25 });
       vids.forEach(function (v) { io.observe(v); });
     }
+    return function () { vids.forEach(sync); };
   })();
 
-  // One hand-drawn circle around the availability line.
-  var el = document.getElementById("avail");
-  var W = 100 * (el.offsetWidth / Math.max(el.offsetHeight, 1)) * 0.667, s = 21;
-  function r() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
-  var start = -2.2 + r() * 0.5, sweep = Math.PI * 2 + 0.5, pts = [];
-  for (var i = 0; i <= 32; i++) {
-    var t = i / 32, a = start + sweep * t, dr = 1 + (t - 0.5) * 0.08, wob = 1 + Math.sin(a * 2 + 3) * 0.03;
-    pts.push([W / 2 + Math.cos(a) * W * 0.47 * dr * wob, 50 + Math.sin(a) * 44 * dr / wob]);
-  }
-  var d = "M" + pts[0][0].toFixed(2) + " " + pts[0][1].toFixed(2);
-  for (i = 1; i < pts.length - 1; i++) d += " Q" + pts[i][0].toFixed(2) + " " + pts[i][1].toFixed(2) + " " + ((pts[i][0] + pts[i + 1][0]) / 2).toFixed(2) + " " + ((pts[i][1] + pts[i + 1][1]) / 2).toFixed(2);
-  var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
-  svg.setAttribute("class", "loop"); svg.setAttribute("viewBox", "0 0 " + W.toFixed(2) + " 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
-  p.setAttribute("d", d); p.setAttribute("pathLength", "1"); svg.appendChild(p); el.appendChild(svg);
-  setTimeout(function () { el.classList.add("drawn"); }, reduce ? 0 : 600);
+  // Phone feed: each clip plays for its data-dwell seconds (or to its end), then swipes up to the next, forever. Tap to skip ahead.
+  var syncFeed = (function () {
+    var scr = document.querySelector("#panel-social-video .phone .scr"), food = document.getElementById("panel-social-video");
+    if (!scr) return function () {};
+    var slides = scr.querySelectorAll(".feed .slide"), clips = scr.querySelectorAll(".feed video"), cur = 0, busy = false, seen = false, ready = false, timer = 0;
+    var SWIPE = { duration: 480, easing: "cubic-bezier(.22,.8,.24,1)", fill: "both" };
+    clips.forEach(function (v) { v.muted = true; });
+    // Client line under the phone: light the name that matches the clip on screen.
+    var names = food.querySelectorAll(".clients [data-client]");
+    function light() { names.forEach(function (n) { n.classList.toggle("lit", n.dataset.client === clips[cur].dataset.client); }); }
+    light();
+    if (reduce) { clips[0].controls = true; clips[0].loop = true; return function () { if (!isOpen(scr)) clips[0].pause(); }; }
+
+    function live() { return seen && isOpen(scr) && !document.hidden; }
+    // Show frame 0 rather than the poster, so the incoming clip doesn't jump when it starts.
+    function cue(v) { if (v.readyState >= 1) v.currentTime = 0.001; else v.addEventListener("loadedmetadata", function () { if (v.paused) v.currentTime = 0.001; }, { once: true }); }
+    function preload() {
+      var next = (cur + 1) % clips.length;
+      clips.forEach(function (v, i) { v.preload = i === cur || i === next ? "auto" : "metadata"; });
+      cue(clips[next]);
+    }
+    // Swipe after the clip's dwell time, like scrolling mid-video; without one, after its end (plus a second, in case "ended" never fires).
+    function arm() {
+      clearTimeout(timer);
+      var v = clips[cur], left = (v.duration || 7) - v.currentTime, d = parseFloat(v.dataset.dwell);
+      var wait = d ? Math.min(d - v.currentTime, left) : left + 1;
+      timer = setTimeout(function () { if (live()) advance(); }, Math.max(wait, 0.3) * 1000);
+    }
+    // No timer if the browser refuses autoplay (e.g. iOS Low Power Mode): the poster stays until a tap.
+    function play() {
+      var v = clips[cur], pr = v.play();
+      if (pr && pr.then) pr.then(function () { if (v === clips[cur] && live()) arm(); else if (!live()) v.pause(); }, function () {});
+      else arm();
+    }
+    function stop() { clearTimeout(timer); clips.forEach(function (v) { v.pause(); }); }
+    function advance() {
+      if (busy) return;
+      busy = true; clearTimeout(timer);
+      var out = clips[cur], outSlide = slides[cur]; cur = (cur + 1) % clips.length;
+      var inc = clips[cur], incSlide = slides[cur];
+      light();
+      if (inc.currentTime > 0.05) inc.currentTime = 0;
+      incSlide.classList.add("on");
+      // data-hold: freeze the outgoing frame, for a clip whose picture starts to change right after its dwell.
+      if (out.hasAttribute("data-hold")) out.pause();
+      play();
+      function done() {
+        outSlide.classList.remove("on"); out.pause(); out.currentTime = 0;
+        if (anims) anims.forEach(function (a) { a.cancel(); });
+        busy = false; preload();
+      }
+      var anims = incSlide.animate && [
+        outSlide.animate([{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0,-100%,0)" }], SWIPE),
+        incSlide.animate([{ transform: "translate3d(0,100%,0)" }, { transform: "translate3d(0,0,0)" }], SWIPE)
+      ];
+      if (anims) anims[1].onfinish = done; else done();
+    }
+    function sync() { if (!live()) stop(); else if (clips[cur].ended) advance(); else play(); }
+
+    clips.forEach(function (v) { v.addEventListener("ended", function () { if (v === clips[cur] && live()) advance(); }); });
+    var tap = document.createElement("button");
+    tap.type = "button"; tap.className = "next-clip"; tap.setAttribute("aria-label", "Next clip");
+    tap.addEventListener("click", advance);
+    scr.appendChild(tap);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      var now = es[es.length - 1].intersectionRatio >= 0.25;
+      if (now !== seen) { seen = now; if (ready) sync(); }
+    }, { threshold: 0.25 }).observe(food.querySelector(".phone-shot"));
+    else seen = true;
+    document.addEventListener("visibilitychange", function () { if (ready) sync(); });
+    // Called whenever a section opens or closes. The first opening starts at clip one; later ones resume.
+    return function () {
+      if (!ready) { if (!isOpen(scr)) return; ready = true; preload(); }
+      sync();
+    };
+  })();
+
+  // Work accordion: one section open at a time, mirrored in the address (#photography etc.) so it can be linked.
+  (function () {
+    var ANIM = 450, GAP = 24, stopScroll = function () {};
+    var heads = Array.prototype.slice.call(document.querySelectorAll("#work .acc-head"));
+    function panelOf(h) { return document.getElementById(h.getAttribute("aria-controls")); }
+    function slugOf(h) { return h.id.replace("head-", ""); }
+    function fromHash() { var k = location.hash.slice(1); return heads.filter(function (h) { return slugOf(h) === k; })[0]; }
+    function setHash(h) { history.replaceState(history.state, "", h ? "#" + slugOf(h) : location.pathname + location.search); }
+
+    function close(h, instant) {
+      var p = panelOf(h);
+      h.setAttribute("aria-expanded", "false"); h.closest(".acc-item").classList.remove("is-open");
+      clearTimeout(p._t);
+      p.classList.remove("settled"); void p.offsetHeight; p.classList.remove("open");
+      if (instant) p.hidden = true; else p._t = setTimeout(function () { p.hidden = true; }, ANIM + 30);
+    }
+    function open(h, instant) {
+      var p = panelOf(h);
+      clearTimeout(p._t);
+      h.setAttribute("aria-expanded", "true"); h.closest(".acc-item").classList.add("is-open");
+      p.hidden = false; loadVideos(p);
+      if (instant) { p.classList.add("open", "settled"); return; }
+      void p.offsetHeight; p.classList.add("open");
+      p._t = setTimeout(function () { p.classList.add("settled"); }, ANIM + 30);
+    }
+
+    // Bring the header near the top. Re-measured every frame, so it stays steady while a panel above it collapses.
+    function follow(h, from, instant) {
+      stopScroll();
+      // Leave the header where it is only if it's high on screen and the whole panel already fits below it.
+      var body = panelOf(h).querySelector(".acc-body"), tall = h.offsetHeight + body.offsetHeight - parseFloat(getComputedStyle(body).paddingBottom);
+      var comfy = from >= 8 && from <= window.innerHeight * 0.3 && from + tall <= window.innerHeight, to = comfy ? from : GAP, raf = 0, t0 = 0, end = 0;
+      function place(top) { var dy = h.getBoundingClientRect().top - top; if (Math.abs(dy) >= 1) window.scrollTo({ top: window.scrollY + dy, behavior: "instant" }); }
+      if (instant) { place(to); return; }
+      var inputs = ["wheel", "touchstart", "mousedown", "keydown"];
+      stopScroll = function () { cancelAnimationFrame(raf); clearTimeout(end); inputs.forEach(function (n) { window.removeEventListener(n, stopScroll); }); };
+      inputs.forEach(function (n) { window.addEventListener(n, stopScroll, { passive: true }); });
+      raf = requestAnimationFrame(function step(now) {
+        t0 = t0 || now;
+        var k = Math.min((now - t0) / ANIM, 1), e = 1 - Math.pow(1 - k, 3);
+        place(from + (to - from) * e);
+        if (k < 1) raf = requestAnimationFrame(step);
+      });
+      end = setTimeout(function () { place(to); stopScroll(); }, ANIM + 80);
+    }
+
+    // show(h) opens h and closes the rest; show(null) closes everything.
+    function show(h, instant) {
+      var from = h && h.getBoundingClientRect().top;
+      stopScroll();
+      heads.forEach(function (o) { if (o !== h && o.getAttribute("aria-expanded") === "true") close(o, instant); });
+      if (h && h.getAttribute("aria-expanded") !== "true") open(h, instant);
+      syncFeed(); syncLoops();
+      if (h) follow(h, from, instant);
+    }
+
+    heads.forEach(function (h) {
+      h.addEventListener("click", function () {
+        var next = h.getAttribute("aria-expanded") === "true" ? null : h;
+        if (!next) close(h, reduce), stopScroll(), syncFeed(), syncLoops();
+        else show(h, reduce);
+        setHash(next);
+      });
+    });
+    window.addEventListener("hashchange", function () { var h = fromHash(); if (h) show(h, reduce); });
+
+    // Deep link: already open on arrival, no animation. Re-align once late fonts have settled the page above.
+    var first = fromHash();
+    if (first) {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      show(first, true);
+      var touched = false;
+      ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (n) { window.addEventListener(n, function () { touched = true; }, { once: true, passive: true }); });
+      window.addEventListener("load", function () { if (!touched && first.getAttribute("aria-expanded") === "true") follow(first, GAP, true); });
+    }
+    // No deep link: Social Video starts open so first-time visitors see work without tapping. No scroll, no address change.
+    else if (heads.length) { open(heads[0], true); syncFeed(); syncLoops(); }
+  })();
+
 
 })();
 </script>
