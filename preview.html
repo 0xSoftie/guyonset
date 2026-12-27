@@ -303,7 +303,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     <h1 class="headline" id="wm">I'm Guy.</h1>
     <div class="hero-row">
       <div>
-        <p class="sub">A creative generalist in Dallas who does a bit of everything.</p>
+        <p class="sub">I'm a photographer and videographer in Dallas.</p>
+        <p class="sub2">For brands and small businesses across Dallas–Fort Worth. I show up with a camera and hand you a bank of photos and videos ready to post.</p>
         <p class="sub2">When I'm not shooting for my own clients, I'm on set as a PA or in another support role.</p>
         <p class="sub2 nudge"><a href="#work">See my work below</a>,<br>or <a href="mailto:guy@guyonset.com">say hi</a> if you want.</p>
       </div>
@@ -691,6 +692,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (n) { window.addEventListener(n, function () { touched = true; }, { once: true, passive: true }); });
       window.addEventListener("load", function () { if (!touched && first.getAttribute("aria-expanded") === "true") follow(first, GAP, true); });
     }
+    // No deep link: Social Video starts open so first-time visitors see work without tapping. No scroll, no address change.
+    else if (heads.length) { open(heads[0], true); syncFeed(); syncLoops(); }
   })();
 
 
